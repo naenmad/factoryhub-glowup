@@ -1,6 +1,7 @@
 /* FactoryHub GlowUp — Global UI/UX & Dark Mode Overhaul */
 
 :root {
+  accent-color: #7c3aed;
   --fh-bg: #09090b;
   --fh-surface: #121216;
   --fh-surface-2: #18181b;
@@ -1021,13 +1022,17 @@ html.dark main [class*="text-teal-"],
 html.dark main [class*="text-cyan-"],
 html.dark main [class*="text-sky-"],
 html.dark main [class*="text-indigo-"],
+html.dark main [class*="text-blue-"],
 html.dark main a[class*="text-blue-"] {
   color: #a78bfa !important;
 }
 
 html:not(.dark) main a[class*="text-teal-"],
 html:not(.dark) main a[class*="text-blue-"],
-html:not(.dark) main a[class*="text-indigo-"] {
+html:not(.dark) main a[class*="text-indigo-"],
+html:not(.dark) main label[class*="text-blue-"],
+html:not(.dark) main label[class*="text-indigo-"],
+html:not(.dark) main :is(h1, h2, h3, h4)[class*="text-blue-"] {
   color: #7c3aed !important;
 }
 
@@ -1641,6 +1646,243 @@ main .ticket-item-card a[class*="bg-indigo-"] {
 
 main .ticket-item-card a[href*="/respond"]:hover {
   background-color: #6d28d9 !important;
+}
+
+/* =========================================================
+   9. CHECKSHEET EDIT / CREATE / REVISE PAGE
+   ========================================================= */
+.fh-ref-img-card {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border: 1px solid var(--fh-border);
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: var(--fh-surface-2);
+  transition: border-color 0.15s ease;
+}
+
+.fh-ref-img-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background-color: #ffffff;
+  transition: opacity 0.15s ease, filter 0.15s ease;
+}
+
+.fh-ref-img-card--deleted {
+  border-color: #ef4444 !important;
+}
+
+.fh-ref-img-card--deleted img {
+  opacity: 0.35;
+  filter: grayscale(1);
+}
+
+.fh-ref-img-actions {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+}
+
+.fh-ref-img-del {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  padding: 5px 10px !important;
+  min-height: 28px !important;
+  border-radius: 6px !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  background-color: #dc2626 !important;
+  color: #ffffff !important;
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.fh-ref-img-del:hover {
+  background-color: #b91c1c !important;
+}
+
+.fh-ref-img-card--deleted .fh-ref-img-del {
+  background-color: var(--fh-surface-2) !important;
+  border-color: var(--fh-border) !important;
+  color: var(--fh-text) !important;
+}
+
+.fh-ref-img-status {
+  display: none;
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 5px 8px;
+  background-color: rgba(220, 38, 38, 0.92);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.fh-ref-img-card--deleted .fh-ref-img-status {
+  display: block;
+}
+
+/* Drag & Drop + Paste Upload Zone */
+.fh-upload-zone {
+  position: relative;
+  padding: 22px;
+  border: 1.5px dashed var(--fh-border);
+  border-radius: 12px;
+  background-color: var(--fh-surface-2);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.fh-upload-zone--drag {
+  border-color: #8b5cf6 !important;
+  background-color: var(--fh-accent-soft) !important;
+}
+
+.fh-upload-native-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.fh-upload-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.fh-upload-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background-color: var(--fh-accent-soft);
+  color: #a78bfa;
+}
+
+html:not(.dark) .fh-upload-icon {
+  color: #7c3aed;
+}
+
+.fh-upload-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--fh-text);
+  margin: 0;
+}
+
+.fh-upload-sub {
+  font-size: 0.75rem;
+  color: var(--fh-muted);
+  margin: 0;
+}
+
+.fh-upload-btns {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.fh-upload-feedback {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #a78bfa;
+  min-height: 18px;
+}
+
+html:not(.dark) .fh-upload-feedback {
+  color: #7c3aed;
+}
+
+.fh-upload-feedback--error {
+  color: #ef4444 !important;
+}
+
+.fh-upload-previews {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.fh-upload-previews:empty {
+  display: none;
+}
+
+.fh-upload-preview-item {
+  position: relative;
+  border: 1px solid var(--fh-border);
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: var(--fh-surface);
+}
+
+.fh-upload-preview-item img {
+  width: 100%;
+  height: 96px;
+  object-fit: cover;
+  display: block;
+}
+
+.fh-upload-preview-del {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  padding: 4px !important;
+  min-height: 24px !important;
+}
+
+.fh-upload-preview-name {
+  display: block;
+  padding: 5px 8px;
+  font-size: 0.7rem;
+  color: var(--fh-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Revise Template Page Polish */
+html.dark.fh-revise-page .bg-amber-100 {
+  background-color: var(--fh-surface-2) !important;
+  border: 1px solid var(--fh-border) !important;
+  color: var(--fh-text) !important;
+}
+
+html.dark.fh-revise-page .text-red-700 {
+  color: #fca5a5 !important;
+}
+
+html.dark.fh-revise-page tr.revise-row[class*="bg-amber-"] {
+  background-color: var(--fh-accent-soft) !important;
+}
+
+html:not(.dark).fh-revise-page tr.revise-row[class*="bg-amber-"] {
+  background-color: rgba(139, 92, 246, 0.08) !important;
+}
+
+#selected-count-badge {
+  background-color: var(--fh-surface-2) !important;
+  border: 1px solid var(--fh-border) !important;
+  color: var(--fh-text) !important;
+  border-radius: 8px !important;
+}
+
+#selected-count-badge.bg-amber-100 {
+  background-color: #7c3aed !important;
+  border-color: #7c3aed !important;
+  color: #ffffff !important;
 }
 
 .fh-tmpl-pagination {

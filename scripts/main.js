@@ -189,6 +189,8 @@
     lock: `<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>`,
     tag: `<path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/>`,
     flag: `<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/>`,
+    trash: `<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/>`,
+    upload: `<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/>`,
   };
 
   function makeLucideSvg(key, size = 18) {
@@ -674,8 +676,255 @@
   bodyObserver.observe(document.body, { childList: true });
 
   // Router modular per halaman FactoryHub
-  if (path.startsWith("/quality/")) {
+  if (path === "/quality/checksheet-master") {
     initQualityPages();
+  } else if (/^\/quality\/checksheet-master\/(\d+\/(edit|revise)|create)$/.test(path)) {
+    initChecksheetEditPage();
+  } else if (path.startsWith("/quality/")) {
+    initQualityPages();
+  }
+
+  function initChecksheetEditPage() {
+    const form = document.getElementById("main-form") || document.getElementById("revise-form");
+    if (!form) return;
+
+    document.documentElement.classList.add("fh-tmpl-edit-page");
+    if (form.id === "revise-form") {
+      document.documentElement.classList.add("fh-revise-page");
+    }
+
+    // 1. Clean "Revisi vs Edit" / "Panduan Revisi" & primary submit button
+    const guideLink = form.querySelector('a[href*="manual"]');
+    if (guideLink) {
+      guideLink.className = "fh-tmpl-btn-secondary";
+    }
+    const submitBtn = form.querySelector('button[type="submit"]');
+    if (submitBtn) {
+      submitBtn.className = "fh-tmpl-btn-primary";
+    }
+
+    // Preserve delta revision triangle SVG strokes
+    form.querySelectorAll('svg[viewBox="0 0 24 22"]').forEach((svg) => {
+      svg.setAttribute("data-fh-keep-stroke", "1");
+    });
+
+    // 2. Upgrade Existing Reference Images with visible Delete/Undo toggle
+    form.querySelectorAll('input[name="remove_images[]"]').forEach((checkbox) => {
+      const card = checkbox.closest("div.relative");
+      if (!card) return;
+      card.className = "fh-ref-img-card";
+
+      const oldBadgeWrap = checkbox.closest("div.absolute");
+      const oldLabel = checkbox.closest("label");
+      const oldHoverBar = card.querySelector("div.bottom-0");
+      if (oldHoverBar) oldHoverBar.remove();
+
+      // Move checkbox directly into card (hidden) and remove old ugly <label> with X svg
+      checkbox.style.display = "none";
+      card.appendChild(checkbox);
+      if (oldLabel) oldLabel.remove();
+
+      const toggleBtn = document.createElement("button");
+      toggleBtn.type = "button";
+      toggleBtn.className = "fh-ref-img-del";
+      toggleBtn.setAttribute("aria-pressed", "false");
+
+      const statusBadge = document.createElement("div");
+      statusBadge.className = "fh-ref-img-status";
+      statusBadge.textContent = "Marked for deletion";
+
+      function syncDeleteState() {
+        const checked = checkbox.checked;
+        card.classList.toggle("fh-ref-img-card--deleted", checked);
+        toggleBtn.setAttribute("aria-pressed", String(checked));
+        toggleBtn.innerHTML = checked
+          ? `${makeLucideSvg("repeat", 14)}<span>Undo</span>`
+          : `${makeLucideSvg("trash", 14)}<span>Delete</span>`;
+      }
+
+      toggleBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        checkbox.checked = !checkbox.checked;
+        syncDeleteState();
+      });
+
+      if (oldBadgeWrap) {
+        oldBadgeWrap.className = "fh-ref-img-actions";
+        oldBadgeWrap.appendChild(toggleBtn);
+      } else {
+        card.appendChild(toggleBtn);
+      }
+      card.appendChild(statusBadge);
+      syncDeleteState();
+    });
+
+    // 3. Upgrade File Input into Drag & Drop + Paste Dropzone with Live Previews
+    const fileInput = form.querySelector('input[type="file"][name="images[]"]');
+    if (fileInput) {
+      const box = fileInput.closest("div");
+      if (box) {
+        box.className = "fh-upload-zone";
+        fileInput.className = "fh-upload-native-input";
+
+        const dt = new DataTransfer();
+
+        const previewGrid = document.createElement("div");
+        previewGrid.className = "fh-upload-previews";
+
+        const zoneContent = document.createElement("div");
+        zoneContent.className = "fh-upload-inner";
+        zoneContent.innerHTML = `
+          <div class="fh-upload-icon" aria-hidden="true">${makeLucideSvg("upload", 20)}</div>
+          <p class="fh-upload-title">Drag & drop images here, or paste screenshot (Ctrl+V / Cmd+V)</p>
+          <p class="fh-upload-sub">Supports PNG, JPG, JPEG, WEBP. Multiple files allowed.</p>
+          <div class="fh-upload-btns">
+            <button type="button" class="fh-tmpl-btn-primary fh-upload-choose-btn">Choose Files</button>
+            <button type="button" class="fh-tmpl-btn-secondary fh-upload-paste-btn">Paste from Clipboard</button>
+          </div>
+          <div class="fh-upload-feedback" aria-live="polite"></div>
+        `;
+
+        box.innerHTML = "";
+        box.append(fileInput, zoneContent, previewGrid);
+
+        const feedbackEl = zoneContent.querySelector(".fh-upload-feedback");
+        const chooseBtn = zoneContent.querySelector(".fh-upload-choose-btn");
+        const pasteBtn = zoneContent.querySelector(".fh-upload-paste-btn");
+
+        function setFeedback(msg, isError = false) {
+          feedbackEl.textContent = msg;
+          feedbackEl.className = `fh-upload-feedback${isError ? " fh-upload-feedback--error" : ""}`;
+        }
+
+        function syncAndRenderPreviews() {
+          fileInput.files = dt.files;
+          previewGrid.innerHTML = "";
+          Array.from(dt.files).forEach((file, idx) => {
+            const item = document.createElement("div");
+            item.className = "fh-upload-preview-item";
+
+            const img = document.createElement("img");
+            img.alt = file.name;
+            const url = URL.createObjectURL(file);
+            img.src = url;
+            img.onload = () => URL.revokeObjectURL(url);
+
+            const removeBtn = document.createElement("button");
+            removeBtn.type = "button";
+            removeBtn.className = "fh-ref-img-del fh-upload-preview-del";
+            removeBtn.title = `Remove ${file.name}`;
+            removeBtn.setAttribute("aria-label", `Remove ${file.name}`);
+            removeBtn.innerHTML = makeLucideSvg("x", 14);
+            removeBtn.addEventListener("click", () => {
+              const next = new DataTransfer();
+              Array.from(dt.files).forEach((f, i) => {
+                if (i !== idx) next.items.add(f);
+              });
+              dt.items.clear();
+              Array.from(next.files).forEach((f) => dt.items.add(f));
+              syncAndRenderPreviews();
+              setFeedback(dt.files.length ? `${dt.files.length} image(s) ready to upload.` : "");
+            });
+
+            const nameEl = document.createElement("span");
+            nameEl.className = "fh-upload-preview-name";
+            nameEl.textContent = file.name;
+
+            item.append(img, removeBtn, nameEl);
+            previewGrid.appendChild(item);
+          });
+        }
+
+        function addImageFiles(fileList) {
+          let added = 0;
+          Array.from(fileList || []).forEach((file) => {
+            if (!file.type.startsWith("image/")) return;
+            const name = file.name && file.name !== "image.png"
+              ? file.name
+              : `pasted-${Date.now()}-${added + 1}.png`;
+            const namedFile = new File([file], name, { type: file.type || "image/png" });
+            dt.items.add(namedFile);
+            added++;
+          });
+          if (added > 0) {
+            syncAndRenderPreviews();
+            setFeedback(`${dt.files.length} image(s) ready to upload.`);
+          } else {
+            setFeedback("No valid image files found.", true);
+          }
+        }
+
+        chooseBtn.addEventListener("click", () => fileInput.click());
+
+        fileInput.addEventListener("change", () => {
+          if (fileInput.files && fileInput.files.length > 0) {
+            addImageFiles(fileInput.files);
+          }
+        });
+
+        box.addEventListener("dragover", (e) => {
+          e.preventDefault();
+          box.classList.add("fh-upload-zone--drag");
+        });
+
+        box.addEventListener("dragleave", (e) => {
+          if (!box.contains(e.relatedTarget)) {
+            box.classList.remove("fh-upload-zone--drag");
+          }
+        });
+
+        box.addEventListener("drop", (e) => {
+          e.preventDefault();
+          box.classList.remove("fh-upload-zone--drag");
+          if (e.dataTransfer && e.dataTransfer.files.length > 0) {
+            addImageFiles(e.dataTransfer.files);
+          }
+        });
+
+        document.addEventListener("paste", (e) => {
+          const items = e.clipboardData && e.clipboardData.items;
+          if (!items) return;
+          const imgFiles = [];
+          Array.from(items).forEach((item) => {
+            if (item.type && item.type.startsWith("image/")) {
+              const f = item.getAsFile();
+              if (f) imgFiles.push(f);
+            }
+          });
+          if (imgFiles.length > 0) {
+            e.preventDefault();
+            addImageFiles(imgFiles);
+          }
+        });
+
+        pasteBtn.addEventListener("click", async () => {
+          if (!navigator.clipboard || !navigator.clipboard.read) {
+            setFeedback("Press Ctrl+V / Cmd+V anywhere on this page to paste an image.");
+            return;
+          }
+          try {
+            const clipItems = await navigator.clipboard.read();
+            const imgFiles = [];
+            for (const ci of clipItems) {
+              const imgType = ci.types.find((t) => t.startsWith("image/"));
+              if (imgType) {
+                const blob = await ci.getType(imgType);
+                imgFiles.push(new File([blob], `clipboard-${Date.now()}.png`, { type: imgType }));
+              }
+            }
+            if (imgFiles.length > 0) {
+              addImageFiles(imgFiles);
+            } else {
+              setFeedback("Clipboard does not contain an image.", true);
+            }
+          } catch (_) {
+            setFeedback("Press Ctrl+V / Cmd+V anywhere on this page to paste an image.");
+          }
+        });
+      }
+    }
+
+    normalizeMainContent(form);
   }
 
   function initQualityPages() {

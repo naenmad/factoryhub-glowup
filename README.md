@@ -39,3 +39,9 @@ factoryhub-glowup/
 5. Buka atau refresh `https://factoryhub.summitadyawinsa.co.id`.
 
 > **Catatan Update:** Setelah menarik perubahan terbaru (`git pull`), klik tombol **Reload** pada kartu *FactoryHub GlowUp* di `chrome://extensions`, lalu refresh tab FactoryHub.
+
+## Kontribusi & Lisensi
+
+- Baca [CONTRIBUTING.md](CONTRIBUTING.md) untuk panduan pengembangan lokal dan standar UI ([design.md](design.md)).
+- Riwayat perubahan tersedia di [CHANGELOG.md](CHANGELOG.md).
+- Proyek ini dilisensikan di bawah [MIT License](LICENSE).
