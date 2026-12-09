@@ -159,6 +159,11 @@ html.fh-sidebar-expanded aside button svg {
   flex-shrink: 0 !important;
 }
 
+html.fh-sidebar-expanded aside a > svg:last-child,
+html.fh-sidebar-expanded aside button > svg:last-child {
+  margin-left: auto !important;
+}
+
 /* Collapsed (Icon-only) mode */
 html.fh-sidebar-collapsed aside {
   width: 68px !important;

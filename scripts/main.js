@@ -60,6 +60,15 @@
     const savedState = localStorage.getItem("fh-sidebar-state");
     applySidebarState(STATES.includes(savedState) ? savedState : "expanded");
 
+    // Hide built-in top-left X close button if present
+    document.querySelectorAll("button").forEach((b) => {
+      if (b.id === "fh-sidebar-toggle") return;
+      const rect = b.getBoundingClientRect();
+      if (rect.width > 0 && rect.top < 70 && rect.left < 70) {
+        b.style.setProperty("display", "none", "important");
+      }
+    });
+
     // Add toggle button outside the right edge of <aside>
     if (!document.getElementById("fh-sidebar-toggle")) {
       const btn = document.createElement("button");
