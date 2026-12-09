@@ -127,6 +127,52 @@
 
   initSidebarControls();
 
+  // =========================================================
+  // ICON NORMALIZER: Replace emojis in sidebar with Lucide SVGs
+  // =========================================================
+  const LUCIDE_ICONS = {
+    package: `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 9.4 7.55 4.24"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" x2="12" y1="22" y2="12"/></svg>`,
+    truck: `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>`,
+    default: `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/></svg>`,
+  };
+
+  function replaceSidebarEmojisWithIcons() {
+    const emojiRegex = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu;
+    document.querySelectorAll("aside a, aside button").forEach((item) => {
+      if (item.id === "fh-sidebar-toggle") return;
+      const walker = document.createTreeWalker(item, NodeFilter.SHOW_TEXT);
+      const textNodes = [];
+      let node;
+      while ((node = walker.nextNode())) {
+        if (emojiRegex.test(node.nodeValue)) {
+          textNodes.push(node);
+        }
+        emojiRegex.lastIndex = 0;
+      }
+      textNodes.forEach((tn) => {
+        const text = tn.nodeValue;
+        let svg = LUCIDE_ICONS.default;
+        if (text.includes("📦")) svg = LUCIDE_ICONS.package;
+        else if (text.includes("🚜")) svg = LUCIDE_ICONS.truck;
+
+        const cleaned = text.replace(emojiRegex, "").trim();
+        const parent = tn.parentElement;
+        if (parent && parent.childNodes.length === 1 && cleaned === "") {
+          parent.innerHTML = svg;
+        } else {
+          tn.nodeValue = cleaned ? ` ${cleaned}` : "";
+          const span = document.createElement("span");
+          span.innerHTML = svg;
+          span.style.display = "inline-flex";
+          span.style.alignItems = "center";
+          tn.parentNode.insertBefore(span, tn);
+        }
+      });
+    });
+  }
+
+  replaceSidebarEmojisWithIcons();
+
   // Router modular per halaman FactoryHub
   if (path.startsWith("/quality/checksheet-master")) {
     // TODO: Perbaikan UX Checksheet Master
