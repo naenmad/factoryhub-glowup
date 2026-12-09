@@ -126,11 +126,7 @@ html.fh-sidebar-expanded aside > *:not(#fh-sidebar-resizer) {
   min-width: 0 !important;
 }
 
-html.fh-sidebar-expanded aside nav a {
-  justify-content: flex-start !important;
-  padding-left: 20px !important;
-  padding-right: 12px !important;
-}
+/* Single, consistent layout for all sidebar nav items */
 html.fh-sidebar-expanded aside nav a,
 html.fh-sidebar-expanded aside nav button {
   display: flex !important;
@@ -139,45 +135,53 @@ html.fh-sidebar-expanded aside nav button {
   text-align: left !important;
   gap: 10px !important;
   padding: 8px 12px !important;
-  margin-left: 0 !important;
-  margin-right: 0 !important;
+  margin: 0 !important;
   min-height: 36px !important;
   width: 100% !important;
   white-space: nowrap !important;
   overflow: hidden !important;
 }
 
-html.fh-sidebar-expanded aside nav a *,
-html.fh-sidebar-expanded aside nav button * {
-  text-align: left !important;
-  justify-content: flex-start !important;
-  margin-left: 0 !important;
-  margin-right: 0 !important;
+/* Submenu links indented uniformly */
+html.fh-sidebar-expanded aside nav a {
+  padding-left: 20px !important;
 }
 
-html.fh-sidebar-expanded aside nav a > div,
-html.fh-sidebar-expanded aside nav button > div,
-html.fh-sidebar-expanded aside nav a > span,
-html.fh-sidebar-expanded aside nav button > span {
+/* Dropdown root buttons: label on left, chevron pinned to far right */
+html.fh-sidebar-expanded aside nav button {
+  justify-content: space-between !important;
+}
+
+html.fh-sidebar-expanded aside nav button > div:first-child {
   display: inline-flex !important;
   align-items: center !important;
   gap: 10px !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+}
+
+html.fh-sidebar-expanded aside nav button > div:last-child {
+  display: inline-flex !important;
+  align-items: center !important;
+  flex: 0 0 auto !important;
+  margin-left: auto !important;
+}
+
+html.fh-sidebar-expanded aside nav a > span,
+html.fh-sidebar-expanded aside nav button span {
   overflow: hidden !important;
   text-overflow: ellipsis !important;
   white-space: nowrap !important;
-  flex: 0 1 auto !important;
-  min-width: 0 !important;
+  text-align: left !important;
+  margin: 0 !important;
 }
 
-/* Monochrome Lucide icons in sidebar (remove hardcoded colors) */
+/* Monochrome Lucide icons in sidebar */
 aside nav svg {
   flex-shrink: 0 !important;
   color: inherit !important;
-}
-
-html.fh-sidebar-expanded aside nav a svg:last-child,
-html.fh-sidebar-expanded aside nav button svg:last-child {
-  margin-left: auto !important;
+  margin: 0 !important;
 }
 
 /* Active & Hover state for sidebar menu items */
