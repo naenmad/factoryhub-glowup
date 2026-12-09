@@ -145,6 +145,8 @@ html.fh-sidebar-expanded aside a *,
 html.fh-sidebar-expanded aside button * {
   text-align: left !important;
   justify-content: flex-start !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
 }
 
 html.fh-sidebar-expanded aside a span,
