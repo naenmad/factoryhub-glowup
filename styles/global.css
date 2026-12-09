@@ -141,6 +141,12 @@ html.fh-sidebar-expanded aside button {
   overflow: hidden !important;
 }
 
+html.fh-sidebar-expanded aside a *,
+html.fh-sidebar-expanded aside button * {
+  text-align: left !important;
+  justify-content: flex-start !important;
+}
+
 html.fh-sidebar-expanded aside a span,
 html.fh-sidebar-expanded aside button span,
 html.fh-sidebar-expanded aside a > div,
