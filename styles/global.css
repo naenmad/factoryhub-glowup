@@ -117,6 +117,36 @@ html.fh-sidebar-expanded aside > *:not(#fh-sidebar-resizer) {
   min-width: 0 !important;
 }
 
+/* Proper single-line, left-aligned sidebar menu items when expanded */
+html.fh-sidebar-expanded aside a,
+html.fh-sidebar-expanded aside button {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  text-align: left !important;
+  gap: 10px !important;
+  padding: 8px 12px !important;
+  min-height: 36px !important;
+  width: 100% !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+}
+
+html.fh-sidebar-expanded aside a span,
+html.fh-sidebar-expanded aside button span {
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  text-align: left !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+
+html.fh-sidebar-expanded aside a svg,
+html.fh-sidebar-expanded aside button svg {
+  flex-shrink: 0 !important;
+}
+
 /* Collapsed (Icon-only) mode */
 html.fh-sidebar-collapsed aside {
   width: 68px !important;
