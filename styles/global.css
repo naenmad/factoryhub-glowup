@@ -423,3 +423,96 @@ html.dark table tbody tr:hover {
   pointer-events: none;
   opacity: 0.85;
 }
+
+/* =========================================================
+   4. MINIMALIST LOGIN PAGE + PASSWORD TOGGLE
+   ========================================================= */
+html.fh-login-page body {
+  background: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.14), transparent 55%), #09090b !important;
+  background-image: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.14), transparent 55%) !important;
+  min-height: 100vh !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+html.fh-login-page body > div,
+html.fh-login-page main {
+  background: transparent !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  justify-content: center !important;
+  align-items: center !important;
+  padding: 24px !important;
+  width: 100% !important;
+}
+
+html.fh-login-page img[class*="bg"],
+html.fh-login-page [style*="background-image"] {
+  background-image: none !important;
+}
+
+html.fh-login-page form {
+  margin: 0 auto !important;
+}
+
+html.fh-login-page [class*="backdrop-blur"],
+html.fh-login-page [class*="rounded"] > form,
+html.fh-login-page div:has(> form) {
+  background: #111115 !important;
+  backdrop-filter: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55) !important;
+  color: #e4e4e7 !important;
+  margin: 0 auto !important;
+}
+
+html.fh-login-page label,
+html.fh-login-page p,
+html.fh-login-page span {
+  color: #a1a1aa !important;
+}
+
+html.fh-login-page input {
+  background-color: #18181b !important;
+  color: #f4f4f5 !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 10px !important;
+}
+
+html.fh-login-page button[type="submit"] {
+  background: #6366f1 !important;
+  color: #ffffff !important;
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+  transition: background-color 0.15s ease !important;
+}
+
+html.fh-login-page button[type="submit"]:hover {
+  background: #4f46e5 !important;
+}
+
+#fh-toggle-password {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #a1a1aa;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+#fh-toggle-password:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}

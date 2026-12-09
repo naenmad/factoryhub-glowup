@@ -51,6 +51,9 @@
   }
 
   function initSidebarControls() {
+    const aside = document.querySelector("aside");
+    if (!aside) return;
+
     // Restore saved width
     const savedWidth = localStorage.getItem("fh-sidebar-width") || "256";
     document.documentElement.style.setProperty("--fh-sidebar-width", `${savedWidth}px`);
@@ -92,8 +95,7 @@
     }
 
     // Add drag-to-resize handle on <aside>
-    const aside = document.querySelector("aside");
-    if (aside && !document.getElementById("fh-sidebar-resizer")) {
+    if (!document.getElementById("fh-sidebar-resizer")) {
       if (getComputedStyle(aside).position === "static") {
         aside.style.position = "relative";
       }
@@ -149,6 +151,8 @@
     checkCircle: `<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>`,
     ruler: `<path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/>`,
     sparkles: `<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/>`,
+    eye: `<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>`,
+    eyeOff: `<path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/>`,
     dot: `<circle cx="12" cy="12" r="4"/>`,
   };
 
@@ -236,6 +240,40 @@
   }
 
   syncActiveNavAndAlignment();
+
+  // =========================================================
+  // LOGIN PAGE: Clean minimalist UI + Show/Hide Password toggle
+  // =========================================================
+  function initLoginPage() {
+    const pwInput = document.querySelector('input[type="password"]');
+    if (!pwInput || document.querySelector("aside")) return;
+
+    document.documentElement.classList.add("fh-login-page");
+
+    const parent = pwInput.parentElement;
+    if (parent && !document.getElementById("fh-toggle-password")) {
+      if (getComputedStyle(parent).position === "static") {
+        parent.style.position = "relative";
+      }
+      pwInput.style.setProperty("padding-right", "42px", "important");
+
+      const eyeBtn = document.createElement("button");
+      eyeBtn.id = "fh-toggle-password";
+      eyeBtn.type = "button";
+      eyeBtn.title = "Tampilkan / Sembunyikan Password";
+      eyeBtn.innerHTML = makeLucideSvg("eye", 18);
+
+      eyeBtn.addEventListener("click", () => {
+        const isHidden = pwInput.type === "password";
+        pwInput.type = isHidden ? "text" : "password";
+        eyeBtn.innerHTML = makeLucideSvg(isHidden ? "eyeOff" : "eye", 18);
+      });
+
+      parent.appendChild(eyeBtn);
+    }
+  }
+
+  initLoginPage();
 
   // Router modular per halaman FactoryHub
   if (path.startsWith("/quality/checksheet-master")) {
