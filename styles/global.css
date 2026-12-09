@@ -85,16 +85,21 @@ aside {
 aside + *,
 main {
   flex: 1 1 0% !important;
+  width: 100% !important;
   min-width: 0 !important;
   max-width: 100% !important;
+  justify-content: flex-start !important;
   transition: padding-left 0.2s cubic-bezier(0.4, 0, 0.2, 1),
               margin-left 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
 
-aside + * > .mx-auto,
-main > .mx-auto,
+aside + * > *,
+aside + * .mx-auto,
+main > *,
+main .mx-auto,
 main [class*="max-w-"] {
   max-width: 100% !important;
+  width: 100% !important;
   margin-left: 0 !important;
   margin-right: 0 !important;
 }
@@ -242,8 +247,9 @@ html.fh-sidebar-hidden #fh-sidebar-resizer {
   display: none !important;
 }
 
-/* Hide built-in middle-right sidebar toggle button */
-aside > button:not(#fh-sidebar-toggle) {
+/* Hide built-in middle-right sidebar toggle button & top-left X close button */
+aside > button:not(#fh-sidebar-toggle),
+aside > div:first-child button:not(#fh-sidebar-toggle) {
   display: none !important;
 }
 
