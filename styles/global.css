@@ -126,7 +126,9 @@ html.fh-sidebar-expanded aside > *:not(#fh-sidebar-resizer) {
   min-width: 0 !important;
 }
 
-/* Proper single-line, left-aligned sidebar menu items when expanded */
+html.fh-sidebar-expanded aside nav a {
+  padding-left: 36px !important;
+}
 html.fh-sidebar-expanded aside nav a,
 html.fh-sidebar-expanded aside nav button {
   display: flex !important;
