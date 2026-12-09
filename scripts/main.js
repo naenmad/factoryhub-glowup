@@ -2,14 +2,6 @@
   const path = window.location.pathname;
   console.log("[FactoryHub GlowUp] Active on:", path);
 
-  // Tambah badge kecil penanda extension aktif
-  if (!document.getElementById("fh-glowup-badge")) {
-    const badge = document.createElement("div");
-    badge.id = "fh-glowup-badge";
-    badge.textContent = "✨ GlowUp Active";
-    document.body.appendChild(badge);
-  }
-
   // =========================================================
   // SIDEBAR: 3-State Toggle (expanded -> collapsed -> hidden) + Drag Resize
   // =========================================================
