@@ -1,5 +1,7 @@
 # FactoryHub GlowUp — Design System (`design.md`)
 
+Dial: ENERGY 1 / RHYTHM 2 / MOTION 1
+
 Dokumen ini menjadi standar konsistensi UI/UX untuk seluruh perbaikan di **FactoryHub GlowUp**.
 
 ## 1. Iconography (Zero Emoji Policy)
@@ -26,3 +28,16 @@ Dokumen ini menjadi standar konsistensi UI/UX untuk seluruh perbaikan di **Facto
   - Wajib **1 baris** (`white-space: nowrap; text-overflow: ellipsis`)
   - **Rata kiri** (`justify-content: flex-start; text-align: left`)
   - Panah chevron (`v` / `^`) selalu **rata kanan** (`margin-left: auto`)
+
+## 4. Home Page & Accessibility
+- **Operations Hub**: Header (`min-height: 112px`) menampilkan sapaan user di kiri dan panel foto landscape (`300px` desktop, `220px` tablet) di kanan dengan fade halus ke `--fh-surface`, tanpa kotak tanggal atau status "System Online".
+- **Split-Media Cards**: Seluruh kartu modul memakai surface solid `--fh-surface` (`12px` radius, `1px solid var(--fh-border)`) di kiri untuk ikon Lucide + teks, dan panel foto di kanan (`96px` kartu biasa, `176px` kartu utama `.fh-home-card--featured`). Tanpa `backdrop-blur`, tanpa animasi loop (`floatY`, `blob`, `animate-ping`), dan tanpa badge di atas `<h1>`. Login page tetap menampilkan background image dengan scrim gelap `rgba(9, 9, 11, 0.74)`.
+- **Hierarchy**: Section title menjadi `<header><h2>` teks + subjudul, bukan kartu palsu; modul utama memakai `.fh-home-card--featured` (`span 2`).
+- **Contrast & Focus**: Semua teks lolos WCAG AA (`>= 4.5:1`), tombol submit login `#4f46e5` (`6.29:1`), dan `:focus-visible` (`2px solid #818cf8`) aktif di semua kontrol.
+- **Mobile**: Breakpoint `<= 1024px` (2 kolom) dan `<= 640px` (1 kolom, media panel disembunyikan), tap target minimum `44px × 44px`, sidebar sebagai drawer overlay di `<= 768px`.
+
+## 5. Global Page Normalization (All Pages)
+- **Typography**: Seluruh halaman diseragamkan ke `Inter` dengan `tabular-nums` (`font-mono` / `font-serif` dekoratif dinetralkan, kecuali `<code>`/`<pre>`).
+- **Color & Gradients**: Maksimal 1 aksen utama (**Indigo** `#4f46e5` / `#6366f1`) + 3 warna status semantik (Green, Amber, Red). Seluruh `bg-gradient-*`, `backdrop-blur-*`, dan animasi loop (`animate-pulse`, `animate-ping`, `animate-bounce`) di `<main>` dinonaktifkan (`animate-spin` tetap untuk spinner loading).
+- **Buttons**: Radius `8px`, `min-height: 36px` (`44px` di mobile), primary button `#4f46e5` / `#ffffff` (`6.29:1` WCAG AA), dan `:focus-visible` `2px solid #818cf8`.
+- **Icons & Emoji**: Emoji dekoratif di `<main>` dibersihkan otomatis (termasuk via `MutationObserver` untuk konten dinamis) dan ikon SVG UI diseragamkan ke `stroke-width: 1.75` (`round` cap/join).

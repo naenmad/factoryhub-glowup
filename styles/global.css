@@ -17,25 +17,46 @@ body {
 }
 
 /* =========================================================
-   1. MODERN DARK MODE PALETTE (Obsidian/Zinc, bukan Gray-900)
+   1. MODERN DARK MODE PALETTE (Obsidian/Zinc, bukan Gray-900 / Slate-900)
    ========================================================= */
 html.dark body,
-html.dark .dark\:bg-gray-900 {
+html.dark .bg-gray-900,
+html.dark .dark\:bg-gray-900,
+html.dark .bg-gray-950,
+html.dark .dark\:bg-gray-950,
+html.dark .bg-slate-900,
+html.dark .dark\:bg-slate-900,
+html.dark .bg-slate-950,
+html.dark .dark\:bg-slate-950 {
   background-color: var(--fh-bg) !important;
   color: var(--fh-text) !important;
 }
 
-html.dark .dark\:bg-gray-800 {
+html.dark .bg-gray-800,
+html.dark .dark\:bg-gray-800,
+html.dark .bg-slate-800,
+html.dark .dark\:bg-slate-800,
+html.dark .dark\:bg-zinc-800 {
   background-color: var(--fh-surface) !important;
 }
 
+html.dark .bg-gray-700,
 html.dark .dark\:bg-gray-700,
-html.dark .dark\:bg-gray-800\/50 {
+html.dark .bg-slate-700,
+html.dark .dark\:bg-slate-700,
+html.dark .dark\:bg-gray-800\/50,
+html.dark .dark\:bg-slate-800\/50,
+html.dark .bg-slate-800\/50,
+html.dark .bg-gray-800\/50 {
   background-color: var(--fh-surface-2) !important;
 }
 
 html.dark .dark\:border-gray-700,
 html.dark .dark\:border-gray-600,
+html.dark .border-slate-700,
+html.dark .dark\:border-slate-700,
+html.dark .border-slate-800,
+html.dark .dark\:border-slate-800,
 html.dark .dark\:divide-gray-700 > :not([hidden]) ~ :not([hidden]) {
   border-color: var(--fh-border) !important;
 }
@@ -49,12 +70,12 @@ html.dark textarea {
   border-radius: 8px !important;
 }
 
-html.dark input:focus,
-html.dark select:focus,
-html.dark textarea:focus {
-  border-color: var(--fh-accent) !important;
-  box-shadow: 0 0 0 2px var(--fh-accent-soft) !important;
-  outline: none !important;
+html.dark input:focus-visible,
+html.dark select:focus-visible,
+html.dark textarea:focus-visible {
+  border-color: #818cf8 !important;
+  outline: 2px solid #818cf8 !important;
+  outline-offset: 2px !important;
 }
 
 /* =========================================================
@@ -359,6 +380,50 @@ html.fh-sidebar-resizing #fh-sidebar-toggle {
   transform: scale(0.94);
 }
 
+#fh-sidebar-toggle:focus-visible,
+#fh-toggle-password:focus-visible,
+aside a:focus-visible,
+aside button:focus-visible,
+html.fh-login-page button[type="submit"]:focus-visible {
+  outline: 2px solid #818cf8 !important;
+  outline-offset: 2px !important;
+}
+
+/* Mobile responsive sidebar drawer & 44px tap targets */
+@media (max-width: 768px) {
+  html.fh-sidebar-expanded aside {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    z-index: 9997 !important;
+    max-width: 82vw !important;
+  }
+
+  .fh-main-synced,
+  aside + *,
+  main {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+    margin-left: 0 !important;
+  }
+
+  #fh-sidebar-toggle {
+    width: 44px !important;
+    height: 44px !important;
+  }
+
+  html.fh-sidebar-expanded #fh-sidebar-toggle {
+    left: min(calc(var(--fh-current-sidebar-width) + 12px), calc(82vw + 12px)) !important;
+  }
+
+  #fh-toggle-password {
+    width: 44px !important;
+    height: 44px !important;
+    right: 2px !important;
+  }
+}
+
 html.dark aside {
   background-color: #0c0c0f !important;
   border-right: 1px solid rgba(255, 255, 255, 0.12) !important;
@@ -428,12 +493,21 @@ html.dark table tbody tr:hover {
    4. MINIMALIST LOGIN PAGE + PASSWORD TOGGLE
    ========================================================= */
 html.fh-login-page body {
-  background: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.14), transparent 55%), #09090b !important;
-  background-image: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.14), transparent 55%) !important;
-  min-height: 100vh !important;
+  background-color: #09090b !important;
+  min-height: 100dvh !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
+  position: relative !important;
+}
+
+html.fh-login-page body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(9, 9, 11, 0.74);
+  z-index: 0;
+  pointer-events: none;
 }
 
 html.fh-login-page body > div,
@@ -443,13 +517,10 @@ html.fh-login-page main {
   backdrop-filter: none !important;
   justify-content: center !important;
   align-items: center !important;
-  padding: 24px !important;
+  padding: 20px !important;
   width: 100% !important;
-}
-
-html.fh-login-page img[class*="bg"],
-html.fh-login-page [style*="background-image"] {
-  background-image: none !important;
+  position: relative !important;
+  z-index: 1 !important;
 }
 
 html.fh-login-page form {
@@ -482,15 +553,16 @@ html.fh-login-page input {
 }
 
 html.fh-login-page button[type="submit"] {
-  background: #6366f1 !important;
+  background: #4f46e5 !important;
   color: #ffffff !important;
   border-radius: 10px !important;
   font-weight: 600 !important;
+  min-height: 44px !important;
   transition: background-color 0.15s ease !important;
 }
 
 html.fh-login-page button[type="submit"]:hover {
-  background: #4f46e5 !important;
+  background: #4338ca !important;
 }
 
 #fh-toggle-password {
@@ -515,4 +587,1026 @@ html.fh-login-page button[type="submit"]:hover {
 #fh-toggle-password:hover {
   color: #ffffff;
   background: rgba(255, 255, 255, 0.08);
+}
+
+/* =========================================================
+   5. HOME PAGE CLEAN OPERATIONS HUB
+   ========================================================= */
+html:not(.dark) {
+  --fh-bg: #f4f5f7;
+  --fh-surface: #ffffff;
+  --fh-surface-2: #f9fafb;
+  --fh-border: #e4e4e7;
+  --fh-text: #09090b;
+  --fh-muted: #52525b;
+}
+
+html.fh-home-page main > div {
+  background-color: var(--fh-bg) !important;
+  padding: 28px 32px 56px !important;
+}
+
+.fh-home-wrap {
+  max-width: 1280px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  color: var(--fh-text);
+}
+
+.fh-home-header {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  overflow: hidden;
+  min-height: 112px;
+  margin-bottom: 32px;
+  background-color: var(--fh-surface);
+  border: 1px solid var(--fh-border);
+  border-radius: 14px;
+}
+
+.fh-home-header-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 22px 28px;
+}
+
+.fh-home-header-media {
+  position: relative;
+  width: 300px;
+  flex-shrink: 0;
+  background-size: cover;
+  background-position: center;
+  border-left: 1px solid var(--fh-border);
+}
+
+.fh-home-header-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, var(--fh-surface) 0%, rgba(18, 18, 22, 0.15) 45%, rgba(18, 18, 22, 0.25) 100%);
+  pointer-events: none;
+}
+
+html:not(.dark) .fh-home-header-media::after {
+  background: linear-gradient(to right, var(--fh-surface) 0%, rgba(255, 255, 255, 0.1) 45%, rgba(255, 255, 255, 0.15) 100%);
+}
+
+.fh-home-welcome h1 {
+  font-size: clamp(1.5rem, 2.5vw, 2.125rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--fh-text);
+  margin: 0 0 6px 0;
+}
+
+.fh-home-welcome h1 span {
+  color: #818cf8;
+}
+
+html:not(.dark) .fh-home-welcome h1 span {
+  color: #4f46e5;
+}
+
+.fh-home-welcome p {
+  font-size: 0.9375rem;
+  color: var(--fh-muted);
+  margin: 0;
+}
+
+.fh-home-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.fh-home-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.fh-home-section-head h2 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--fh-text);
+  margin: 0;
+}
+
+.fh-home-section-head p {
+  font-size: 0.8125rem;
+  color: var(--fh-muted);
+  margin: 0;
+}
+
+.fh-home-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.fh-home-card {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  overflow: hidden;
+  min-height: 76px;
+  background-color: var(--fh-surface);
+  border: 1px solid var(--fh-border);
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--fh-text);
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+}
+
+.fh-home-card-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px 20px;
+}
+
+.fh-home-card-media {
+  position: relative;
+  width: 96px;
+  flex-shrink: 0;
+  background-size: cover;
+  background-position: center;
+  border-left: 1px solid var(--fh-border);
+}
+
+.fh-home-card-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, var(--fh-surface) 0%, rgba(18, 18, 22, 0.12) 40%, rgba(18, 18, 22, 0.25) 100%);
+  pointer-events: none;
+}
+
+html:not(.dark) .fh-home-card-media::after {
+  background: linear-gradient(to right, var(--fh-surface) 0%, rgba(255, 255, 255, 0.1) 40%, rgba(255, 255, 255, 0.15) 100%);
+}
+
+.fh-home-card:hover {
+  background-color: var(--fh-surface-2);
+  border-color: var(--fh-accent);
+  transform: translateY(-1px);
+}
+
+.fh-home-card:focus-visible {
+  outline: 2px solid #818cf8 !important;
+  outline-offset: 2px !important;
+}
+
+.fh-home-card--featured {
+  grid-column: span 2;
+  min-height: 112px;
+}
+
+.fh-home-card--featured .fh-home-card-main {
+  align-items: center;
+}
+
+.fh-home-card--featured .fh-home-card-media {
+  width: 176px;
+}
+
+.fh-home-card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background-color: var(--fh-accent-soft);
+  color: #818cf8;
+  flex-shrink: 0;
+}
+
+html:not(.dark) .fh-home-card-icon {
+  color: #4f46e5;
+}
+
+.fh-home-card-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.fh-home-card-body h3 {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--fh-text);
+  margin: 0;
+  line-height: 1.35;
+}
+
+.fh-home-card-body p {
+  font-size: 0.8125rem;
+  color: var(--fh-muted);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.fh-home-empty {
+  padding: 32px 24px;
+  background-color: var(--fh-surface);
+  border: 1px solid var(--fh-border);
+  border-radius: 12px;
+}
+
+.fh-home-empty h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 6px 0;
+  color: var(--fh-text);
+}
+
+.fh-home-empty p {
+  font-size: 0.875rem;
+  color: var(--fh-muted);
+  margin: 0;
+}
+
+@media (max-width: 1024px) {
+  .fh-home-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fh-home-header-media {
+    width: 220px;
+  }
+}
+
+@media (max-width: 640px) {
+  html.fh-home-page main > div {
+    padding: 20px 16px 40px !important;
+  }
+
+  .fh-home-header {
+    margin-bottom: 24px;
+  }
+
+  .fh-home-header-main {
+    padding: 20px;
+  }
+
+  .fh-home-header-media,
+  .fh-home-card-media {
+    display: none;
+  }
+
+  .fh-home-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .fh-home-card--featured {
+    grid-column: span 1;
+    min-height: 84px;
+  }
+}
+
+/* =========================================================
+   6. GLOBAL PAGE NORMALIZATION (ALL 53+ PAGES)
+   ========================================================= */
+
+/* 6.1 Unified Typography (Inter + tabular-nums) */
+body,
+main,
+main *:not(code):not(pre):not(svg):not(svg *) {
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  font-variant-numeric: tabular-nums;
+}
+
+main .font-mono,
+main .font-serif {
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+}
+
+main .tracking-widest {
+  letter-spacing: 0.04em !important;
+}
+
+/* 6.2 Remove Unnecessary Gradients, Backdrop-Blur & Loop Animations */
+main [class*="bg-gradient-"]:not(.fh-home-header-media):not(.fh-home-card-media) {
+  background-image: none !important;
+}
+
+main div[class*="bg-gradient-"]:not(.fh-home-header-media):not(.fh-home-card-media),
+main section[class*="bg-gradient-"],
+main header[class*="bg-gradient-"] {
+  background-color: var(--fh-surface) !important;
+  border-color: var(--fh-border) !important;
+  color: var(--fh-text) !important;
+  box-shadow: none !important;
+}
+
+/* Fix light-mode text/buttons inside formerly dark gradient banners */
+html:not(.dark) main div[class*="bg-gradient-"] :is(h1, h2, h3, h4, .text-white):not(a[class*="bg-blue-"]):not(a[class*="bg-indigo-"]):not(button[class*="bg-blue-"]):not(button[class*="bg-indigo-"]):not(a[class*="bg-blue-"] *):not(a[class*="bg-indigo-"] *):not(button[class*="bg-blue-"] *):not(button[class*="bg-indigo-"] *) {
+  color: var(--fh-text) !important;
+}
+
+html:not(.dark) main div[class*="bg-gradient-"] :is(p, [class*="-100"], [class*="-200"]):not(button):not(a) {
+  color: var(--fh-muted) !important;
+}
+
+html:not(.dark) main div[class*="bg-gradient-"] :is([class*="text-teal-"], [class*="text-blue-3"], [class*="text-indigo-3"], [class*="text-purple-3"], [class*="text-emerald-3"]) {
+  color: #4f46e5 !important;
+}
+
+html:not(.dark) main div[class*="bg-gradient-"] :is(button, a)[class*="bg-amber-"],
+html:not(.dark) main div[class*="bg-gradient-"] :is(button, a)[class*="bg-white/"],
+html:not(.dark) main div[class*="bg-gradient-"] span[class*="bg-teal-"],
+html:not(.dark) main div[class*="bg-gradient-"] span[class*="bg-white/"] {
+  background-color: var(--fh-surface-2) !important;
+  border-color: var(--fh-border) !important;
+  color: var(--fh-text) !important;
+}
+
+html:not(.dark) main div[class*="bg-gradient-"] [class*="text-amber-"] {
+  color: #b45309 !important;
+}
+
+main [class*="backdrop-blur"] {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+main .animate-pulse,
+main .animate-ping,
+main .animate-bounce {
+  animation: none !important;
+}
+
+/* 6.3 Color Palette Consolidation (1 Accent + 3 Semantic Statuses) */
+html.dark main .bg-white,
+html.dark main .dark\:bg-gray-800,
+html.dark main .dark\:bg-slate-800,
+html.dark main .dark\:bg-zinc-800,
+html.dark main .dark\:bg-gray-900\/50,
+html.dark main .dark\:bg-gray-800\/50 {
+  background-color: var(--fh-surface) !important;
+}
+
+html.dark main .bg-gray-50,
+html.dark main .bg-slate-50,
+html.dark main .dark\:bg-gray-900,
+html.dark main .dark\:bg-slate-900 {
+  background-color: var(--fh-bg) !important;
+}
+
+html.dark main .border-gray-200,
+html.dark main .border-gray-300,
+html.dark main .border-slate-200,
+html.dark main .dark\:border-gray-700,
+html.dark main .dark\:border-gray-600,
+html.dark main .dark\:border-slate-700 {
+  border-color: var(--fh-border) !important;
+}
+
+/* Neutralize decorative non-semantic card/panel tints */
+html.dark main [class*="bg-purple-"],
+html.dark main [class*="bg-violet-"],
+html.dark main [class*="bg-fuchsia-"],
+html.dark main [class*="bg-pink-"],
+html.dark main [class*="bg-teal-"],
+html.dark main [class*="bg-cyan-"],
+html.dark main [class*="bg-sky-"] {
+  background-color: var(--fh-surface-2) !important;
+  border-color: var(--fh-border) !important;
+}
+
+html.dark main [class*="text-purple-"],
+html.dark main [class*="text-violet-"],
+html.dark main [class*="text-fuchsia-"],
+html.dark main [class*="text-pink-"],
+html.dark main [class*="text-teal-"],
+html.dark main [class*="text-cyan-"],
+html.dark main [class*="text-sky-"] {
+  color: #a5b4fc !important;
+}
+
+/* 6.4 Unified Primary Action Buttons & Controls (main + teleported modals) */
+:is(main, body > div.fixed) button[class*="bg-blue-"]:not([class*="bg-blue-50"]),
+:is(main, body > div.fixed) button[class*="bg-indigo-"],
+:is(main, body > div.fixed) button[class*="bg-purple-"],
+:is(main, body > div.fixed) button[class*="bg-teal-"],
+:is(main, body > div.fixed) a[class*="bg-blue-"]:not([class*="bg-blue-50"]),
+:is(main, body > div.fixed) a[class*="bg-indigo-"],
+:is(main, body > div.fixed) a[class*="bg-purple-"],
+:is(main, body > div.fixed) a[class*="bg-teal-"] {
+  background-color: #4f46e5 !important;
+  border-color: #4f46e5 !important;
+  color: #ffffff !important;
+}
+
+:is(main, body > div.fixed) button[class*="bg-blue-"]:not([class*="bg-blue-50"]):hover,
+:is(main, body > div.fixed) button[class*="bg-indigo-"]:hover,
+:is(main, body > div.fixed) button[class*="bg-purple-"]:hover,
+:is(main, body > div.fixed) button[class*="bg-teal-"]:hover,
+:is(main, body > div.fixed) a[class*="bg-blue-"]:not([class*="bg-blue-50"]):hover,
+:is(main, body > div.fixed) a[class*="bg-indigo-"]:hover,
+:is(main, body > div.fixed) a[class*="bg-purple-"]:hover,
+:is(main, body > div.fixed) a[class*="bg-teal-"]:hover {
+  background-color: #4338ca !important;
+  border-color: #4338ca !important;
+}
+
+/* Fix glaring pale cream/blue guide buttons & dropzones in dark mode */
+html.dark :is(main, body > div.fixed) button[class*="bg-amber-50"],
+html.dark :is(main, body > div.fixed) button[class*="bg-amber-100"],
+html.dark :is(main, body > div.fixed) button[class*="bg-yellow-50"],
+html.dark :is(main, body > div.fixed) button[class*="bg-blue-50"],
+html.dark :is(main, body > div.fixed) button[class*="bg-blue-100"] {
+  background-color: var(--fh-surface-2) !important;
+  border: 1px solid var(--fh-border) !important;
+  color: var(--fh-text) !important;
+}
+
+html.dark :is(main, body > div.fixed) [class*="border-dashed"][class*="border-blue-"],
+html.dark :is(main, body > div.fixed) [class*="bg-blue-950"] {
+  background-color: var(--fh-surface-2) !important;
+  border-color: var(--fh-border) !important;
+  border-radius: 12px !important;
+}
+
+:is(main, body > div.fixed) button:not([role="switch"]):not(#fh-toggle-password),
+main a[class*="px-"][class*="py-"] {
+  border-radius: 8px !important;
+  min-height: 36px;
+  font-weight: 500;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+:is(main, body > div.fixed) button:focus-visible,
+:is(main, body > div.fixed) a:focus-visible,
+:is(main, body > div.fixed) input:focus-visible,
+:is(main, body > div.fixed) select:focus-visible,
+:is(main, body > div.fixed) textarea:focus-visible {
+  outline: 2px solid #818cf8 !important;
+  outline-offset: 2px !important;
+}
+
+@media (max-width: 768px) {
+  main button:not([role="switch"]),
+  main a[class*="px-"][class*="py-"] {
+    min-height: 44px;
+  }
+}
+
+/* 6.5 Tables, Cards, Forms & Pagination UX */
+html:not(.fh-home-page):not(.fh-login-page) main > div {
+  background-color: var(--fh-bg) !important;
+  padding: 24px 28px 48px !important;
+}
+
+html:not(.fh-home-page):not(.fh-login-page) main > div > div {
+  max-width: 1440px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+@media (max-width: 640px) {
+  html:not(.fh-home-page):not(.fh-login-page) main > div {
+    padding: 16px 14px 36px !important;
+  }
+}
+
+main div[class*="bg-gradient-"]:not(.fh-home-header-media):not(.fh-home-card-media) {
+  padding: 20px 24px !important;
+  border-radius: 12px !important;
+}
+
+main [class*="rounded-2xl"],
+main [class*="rounded-3xl"] {
+  border-radius: 12px !important;
+}
+
+main [class*="shadow-xl"],
+main [class*="shadow-lg"],
+main [class*="shadow-md"] {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06) !important;
+}
+
+main input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+main select,
+main textarea {
+  min-height: 38px;
+  border-radius: 8px !important;
+  border: 1px solid var(--fh-border) !important;
+  background-color: var(--fh-surface) !important;
+  color: var(--fh-text) !important;
+}
+
+html:not(.dark) main input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html:not(.dark) main select,
+html:not(.dark) main textarea {
+  border-color: #8e8e98 !important;
+}
+
+main .overflow-x-auto:has(> table) {
+  border: 1px solid var(--fh-border) !important;
+  border-radius: 12px !important;
+  background-color: var(--fh-surface) !important;
+}
+
+main table thead,
+main table thead th {
+  background-color: var(--fh-surface-2) !important;
+  color: var(--fh-muted) !important;
+  border-bottom: 1px solid var(--fh-border) !important;
+  padding: 12px 16px !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em !important;
+}
+
+main table tbody td {
+  border-color: var(--fh-border) !important;
+  padding: 12px 16px !important;
+  font-size: 13.5px !important;
+  vertical-align: middle !important;
+}
+
+main table tbody tr:last-child td {
+  border-bottom: none !important;
+}
+
+main table tbody td :is(a, button):not([class*="bg-"]) {
+  padding: 4px 8px !important;
+  border-radius: 6px !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+main table tbody td :is(a, button):not([class*="bg-"]):hover {
+  background-color: var(--fh-surface-2) !important;
+}
+
+main nav[aria-label*="Pagination" i] :is(a, span) {
+  min-width: 34px;
+  height: 34px;
+  border-radius: 8px !important;
+  border-color: var(--fh-border) !important;
+}
+
+/* 6.6 Unified SVG Stroke Weight & Inline Replacement Icons */
+main svg:not([data-fh-keep-stroke]) {
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.fh-inline-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: -0.18em;
+  margin-right: 4px;
+  flex-shrink: 0;
+}
+
+.fh-inline-icon:only-child {
+  margin-right: 0;
+}
+
+/* =========================================================
+   7. MANUAL BOOK MODALS & TRIGGER BUTTONS
+   ========================================================= */
+main button[onclick*="manual" i],
+main button[title*="Manual Book" i],
+main button[title*="manual book" i] {
+  background-color: var(--fh-surface-2) !important;
+  color: var(--fh-text) !important;
+  border: 1px solid var(--fh-border) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+
+main button[onclick*="manual" i]:hover,
+main button[title*="Manual Book" i]:hover {
+  border-color: var(--fh-accent) !important;
+  background-color: var(--fh-accent-soft) !important;
+}
+
+.fh-manual-modal {
+  background-color: rgba(9, 9, 11, 0.78) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.fh-manual-modal > div {
+  background-color: var(--fh-surface) !important;
+  border: 1px solid var(--fh-border) !important;
+  border-radius: 14px !important;
+  color: var(--fh-text) !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45) !important;
+}
+
+.fh-manual-modal > div *:not(.manual-lang-th):not(.manual-lang-th *):not(code):not(pre):not(svg):not(svg *) {
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Modal header */
+.fh-manual-modal > div > div:first-child {
+  background-image: none !important;
+  background-color: var(--fh-surface) !important;
+  border-bottom: 1px solid var(--fh-border) !important;
+  color: var(--fh-text) !important;
+}
+
+.fh-manual-modal > div > div:first-child h3 {
+  color: var(--fh-text) !important;
+}
+
+.fh-manual-modal > div > div:first-child p {
+  color: var(--fh-muted) !important;
+}
+
+.fh-manual-modal > div > div:first-child > div:first-child > div:first-child {
+  background-color: var(--fh-accent-soft) !important;
+  border: 1px solid rgba(99, 102, 241, 0.3) !important;
+  color: #818cf8 !important;
+  border-radius: 10px !important;
+}
+
+html:not(.dark) .fh-manual-modal > div > div:first-child > div:first-child > div:first-child {
+  color: #4f46e5 !important;
+}
+
+/* Language switcher inside Manual Book */
+.fh-manual-modal [aria-label="Language Switcher"] {
+  background-color: var(--fh-surface-2) !important;
+  border: 1px solid var(--fh-border) !important;
+  backdrop-filter: none !important;
+  border-radius: 8px !important;
+}
+
+.fh-manual-modal [aria-label="Language Switcher"] button {
+  border-radius: 6px !important;
+  min-height: 28px !important;
+}
+
+.fh-manual-modal [aria-label="Language Switcher"] button:not(.bg-indigo-600) {
+  color: var(--fh-muted) !important;
+}
+
+.fh-manual-modal [aria-label="Language Switcher"] button:not(.bg-indigo-600):hover {
+  color: var(--fh-text) !important;
+  background-color: var(--fh-surface) !important;
+}
+
+.fh-manual-modal [aria-label="Language Switcher"] button.bg-indigo-600 {
+  background-color: #4f46e5 !important;
+  color: #ffffff !important;
+}
+
+/* Print / PDF link & Close button */
+.fh-manual-modal a[href*="/manual"] {
+  background-color: #4f46e5 !important;
+  color: #ffffff !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+
+.fh-manual-modal a[href*="/manual"]:hover {
+  background-color: #4338ca !important;
+}
+
+.fh-manual-modal > div > div:first-child button[title*="Tutup" i],
+.fh-manual-modal > div > div:first-child button[title*="Close" i],
+.fh-manual-modal > div > div:first-child button[title*="Esc" i] {
+  background-color: var(--fh-surface-2) !important;
+  border: 1px solid var(--fh-border) !important;
+  color: var(--fh-text) !important;
+  border-radius: 8px !important;
+  width: 36px !important;
+  height: 36px !important;
+}
+
+.fh-manual-modal button:focus-visible,
+.fh-manual-modal a:focus-visible {
+  outline: 2px solid #818cf8 !important;
+  outline-offset: 2px !important;
+}
+
+.fh-manual-modal [class*="bg-gradient-"] {
+  background-image: none !important;
+}
+
+.fh-manual-modal .animate-pulse,
+.fh-manual-modal .animate-ping,
+.fh-manual-modal .animate-bounce {
+  animation: none !important;
+}
+
+/* =========================================================
+   8. CHECKSHEET TEMPLATES PAGE (/quality/checksheet-master)
+   ========================================================= */
+.fh-tmpl-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--fh-border);
+}
+
+.fh-tmpl-header-left h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--fh-text);
+  margin: 0 0 4px 0;
+}
+
+.fh-tmpl-header-left p {
+  font-size: 0.875rem;
+  color: var(--fh-muted);
+  margin: 0;
+}
+
+.fh-tmpl-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.fh-tmpl-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px !important;
+  min-height: 38px !important;
+  border-radius: 8px !important;
+  background-color: var(--fh-surface) !important;
+  border: 1px solid var(--fh-border) !important;
+  color: var(--fh-text) !important;
+  font-size: 0.8125rem !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+}
+
+.fh-tmpl-btn-secondary:hover {
+  border-color: var(--fh-accent) !important;
+  background-color: var(--fh-surface-2) !important;
+}
+
+.fh-tmpl-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px !important;
+  min-height: 38px !important;
+  border-radius: 8px !important;
+  background-color: #4f46e5 !important;
+  border: 1px solid #4f46e5 !important;
+  color: #ffffff !important;
+  font-size: 0.8125rem !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+}
+
+.fh-tmpl-btn-primary:hover {
+  background-color: #4338ca !important;
+}
+
+/* Dedicated Search & Status Toolbar */
+.fh-tmpl-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.fh-tmpl-search-form {
+  position: relative;
+  flex: 1 1 320px;
+  max-width: 520px;
+  min-width: 240px;
+}
+
+.fh-tmpl-search-form > div:first-child {
+  position: absolute;
+  inset: 0 auto 0 0;
+  padding-left: 12px;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+  color: var(--fh-muted);
+}
+
+.fh-tmpl-search-input {
+  width: 100% !important;
+  min-height: 40px !important;
+  padding: 8px 36px 8px 38px !important;
+  font-size: 0.875rem !important;
+  background-color: var(--fh-surface) !important;
+  border: 1px solid var(--fh-border) !important;
+  border-radius: 8px !important;
+  color: var(--fh-text) !important;
+}
+
+html:not(.dark) .fh-tmpl-search-input {
+  border-color: #8e8e98 !important;
+}
+
+.fh-tmpl-search-clear {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  color: var(--fh-muted);
+}
+
+.fh-tmpl-search-clear:hover {
+  background-color: var(--fh-surface-2);
+  color: var(--fh-text);
+}
+
+.fh-tmpl-status-filter,
+.fh-tmpl-per-page {
+  min-width: 140px;
+  min-height: 40px !important;
+  padding: 8px 12px !important;
+  font-size: 0.8125rem !important;
+  font-weight: 500 !important;
+  border-radius: 8px !important;
+}
+
+/* Category Tabs */
+.fh-tmpl-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.fh-tmpl-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px !important;
+  min-height: 36px !important;
+  border-radius: 8px !important;
+  font-size: 0.8125rem !important;
+  font-weight: 600 !important;
+  background-color: var(--fh-surface) !important;
+  border: 1px solid var(--fh-border) !important;
+  color: var(--fh-muted) !important;
+  text-decoration: none !important;
+  white-space: nowrap;
+}
+
+.fh-tmpl-tab:hover {
+  color: var(--fh-text) !important;
+  border-color: var(--fh-accent) !important;
+}
+
+.fh-tmpl-tab--active {
+  background-color: #4f46e5 !important;
+  border-color: #4f46e5 !important;
+  color: #ffffff !important;
+}
+
+.fh-tmpl-tab > span:last-child {
+  padding: 1px 7px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background-color: var(--fh-surface-2);
+  color: var(--fh-text);
+}
+
+.fh-tmpl-tab--active > span:last-child {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+/* Neutralize rainbow category pills inside table */
+html.fh-tmpl-page table tbody td:nth-child(2) span {
+  background-color: var(--fh-surface-2) !important;
+  border: 1px solid var(--fh-border) !important;
+  color: var(--fh-text) !important;
+  border-radius: 6px !important;
+  font-weight: 600 !important;
+}
+
+html.fh-tmpl-page table tbody td:nth-child(4) span {
+  background-color: var(--fh-accent-soft) !important;
+  color: #818cf8 !important;
+  border-radius: 6px !important;
+}
+
+html:not(.dark).fh-tmpl-page table tbody td:nth-child(4) span {
+  color: #4f46e5 !important;
+}
+
+.fh-tmpl-table-card {
+  background-color: var(--fh-surface);
+  border: 1px solid var(--fh-border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.fh-tmpl-table-card .overflow-x-auto {
+  border: none !important;
+  border-radius: 0 !important;
+}
+
+.fh-tmpl-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-top: 1px solid var(--fh-border);
+  background-color: var(--fh-surface);
+}
+
+.fh-tmpl-pag-info {
+  font-size: 0.8125rem;
+  color: var(--fh-muted);
+}
+
+.fh-tmpl-pag-info strong {
+  color: var(--fh-text);
+  font-weight: 600;
+}
+
+.fh-tmpl-pag-status {
+  color: #818cf8;
+  font-weight: 500;
+}
+
+.fh-tmpl-pag-error {
+  color: #ef4444;
+  font-weight: 500;
+}
+
+.fh-tmpl-pag-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.fh-tmpl-pag-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px !important;
+  height: 34px !important;
+  min-height: 34px !important;
+  padding: 0 10px !important;
+  border-radius: 8px !important;
+  border: 1px solid var(--fh-border) !important;
+  background-color: var(--fh-surface-2) !important;
+  color: var(--fh-text) !important;
+  font-size: 0.8125rem !important;
+  font-weight: 500 !important;
+  cursor: pointer;
+}
+
+.fh-tmpl-pag-btn:hover:not(:disabled) {
+  border-color: var(--fh-accent) !important;
+  background-color: var(--fh-accent-soft) !important;
+}
+
+.fh-tmpl-pag-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.fh-tmpl-pag-btn--active {
+  background-color: #4f46e5 !important;
+  border-color: #4f46e5 !important;
+  color: #ffffff !important;
+}
+
+.fh-tmpl-pag-ellipsis {
+  padding: 0 4px;
+  color: var(--fh-muted);
+  font-size: 0.8125rem;
 }
