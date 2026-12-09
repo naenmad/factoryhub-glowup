@@ -185,10 +185,9 @@
         a.classList.remove("fh-nav-active");
       }
 
-      // Force left-alignment on items that might have custom inline/utility classes
+      // Center submenu items like Production Preparation & Portal Driver Forklift
       if (!a.closest("aside > div:last-child")) {
-        a.style.setProperty("justify-content", "flex-start", "important");
-        a.style.setProperty("text-align", "left", "important");
+        a.style.setProperty("justify-content", "center", "important");
         a.style.setProperty("margin-left", "0", "important");
       }
     });
