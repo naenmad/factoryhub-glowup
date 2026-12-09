@@ -1084,15 +1084,57 @@ html:not(.dark) main :is(h1, h2, h3, h4)[class*="text-blue-"] {
   background-color: var(--fh-accent-soft) !important;
 }
 
-/* Fix glaring pale cream/blue guide buttons & dropzones in dark mode */
-html.dark :is(main, body > div.fixed) button[class*="bg-amber-50"],
-html.dark :is(main, body > div.fixed) button[class*="bg-amber-100"],
-html.dark :is(main, body > div.fixed) button[class*="bg-yellow-50"],
-html.dark :is(main, body > div.fixed) button[class*="bg-blue-50"],
-html.dark :is(main, body > div.fixed) button[class*="bg-blue-100"] {
+/* Fix glaring pale cream/blue guide buttons, ticket cards & dropzones in dark mode */
+html.dark :is(main, body > div.fixed) :is(button, a, div, section, article)[class*="bg-amber-50"],
+html.dark :is(main, body > div.fixed) :is(button, a, div, section, article)[class*="bg-amber-100"],
+html.dark :is(main, body > div.fixed) :is(button, a, div, section, article)[class*="bg-orange-50"],
+html.dark :is(main, body > div.fixed) :is(button, a, div, section, article)[class*="bg-orange-100"],
+html.dark :is(main, body > div.fixed) :is(button, a, div, section, article)[class*="bg-yellow-50"],
+html.dark :is(main, body > div.fixed) :is(button, a, div, section, article)[class*="bg-blue-50"],
+html.dark :is(main, body > div.fixed) :is(button, a, div, section, article)[class*="bg-blue-100"],
+html.dark :is(main, body > div.fixed) :is(button, a, div, section, article)[class*="bg-indigo-50"],
+html.dark :is(main, body > div.fixed) :is(button, a, div, section, article)[class*="bg-teal-50"],
+html.dark :is(main, body > div.fixed) :is(button, a, div, section, article)[class*="bg-green-50"],
+html.dark :is(main, body > div.fixed) :is(button, a, div, section, article)[class*="bg-emerald-50"],
+html.dark :is(main, body > div.fixed) :is(button, a, div, section, article)[class*="bg-red-50"],
+html.dark :is(main, body > div.fixed) :is(button, a, div, section, article)[class*="bg-rose-50"],
+html.dark :is(main, body > div.fixed) :is(button, a, div, section, article)[class*="bg-purple-50"],
+html.dark :is(main, body > div.fixed) :is(button, a, div, section, article)[class*="bg-violet-50"] {
   background-color: var(--fh-surface-2) !important;
+  border-color: var(--fh-border) !important;
+  color: var(--fh-text) !important;
+}
+
+html.dark :is(main, body > div.fixed) :is(div, section, article)[class*="border-orange-200"],
+html.dark :is(main, body > div.fixed) :is(div, section, article)[class*="border-amber-200"],
+html.dark :is(main, body > div.fixed) :is(div, section, article)[class*="border-blue-200"] {
+  border-width: 1px !important;
+  border-color: var(--fh-border) !important;
+}
+
+html.dark :is(main, body > div.fixed) span[class*="bg-orange-100"],
+html.dark :is(main, body > div.fixed) span[class*="bg-amber-100"] {
+  background-color: rgba(245, 158, 11, 0.16) !important;
+  color: #fbbf24 !important;
+  border: 1px solid rgba(245, 158, 11, 0.3) !important;
+}
+
+html.dark :is(main, body > div.fixed) span[class*="bg-blue-100"],
+html.dark :is(main, body > div.fixed) span[class*="bg-indigo-100"] {
+  background-color: rgba(124, 58, 237, 0.18) !important;
+  color: #c4b5fd !important;
+  border: 1px solid rgba(139, 92, 246, 0.35) !important;
+}
+
+html.dark :is(main, body > div.fixed) :is(a, button)[class*="bg-gray-200"] {
+  background-color: var(--fh-surface-1) !important;
   border: 1px solid var(--fh-border) !important;
   color: var(--fh-text) !important;
+}
+
+html.dark :is(main, body > div.fixed) :is(a, button)[class*="bg-gray-200"]:hover {
+  background-color: var(--fh-accent-soft) !important;
+  border-color: var(--fh-accent) !important;
 }
 
 html.dark :is(main, body > div.fixed) [class*="border-dashed"][class*="border-blue-"],
