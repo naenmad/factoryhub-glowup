@@ -1453,9 +1453,13 @@ html:not(.dark) .fh-manual-modal > div > div:first-child > div:first-child > div
 .fh-tmpl-btn-secondary {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
-  padding: 8px 14px !important;
+  padding: 0 14px !important;
+  height: 38px !important;
   min-height: 38px !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
   border-radius: 8px !important;
   background-color: var(--fh-surface) !important;
   border: 1px solid var(--fh-border) !important;
@@ -1473,9 +1477,13 @@ html:not(.dark) .fh-manual-modal > div > div:first-child > div:first-child > div
 .fh-tmpl-btn-primary {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
-  padding: 8px 16px !important;
+  padding: 0 16px !important;
+  height: 38px !important;
   min-height: 38px !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
   border-radius: 8px !important;
   background-color: #7c3aed !important;
   border: 1px solid #7c3aed !important;
@@ -2187,4 +2195,92 @@ html:not(.dark).fh-revise-page tr.revise-row[class*="bg-amber-"] {
   font-weight: 600;
   pointer-events: none;
   border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* =========================================================
+   DAILY ACCURACY CONTROL: SCAN BAR & FILTER BAR
+   ========================================================= */
+.fh-scan-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 420px;
+}
+
+.fh-scan-form > .relative {
+  position: relative;
+  flex: 1 1 220px;
+  min-width: 200px;
+}
+
+.fh-scan-input {
+  width: 100%;
+  height: 38px !important;
+  padding: 0 12px 0 36px !important;
+  border-radius: 8px !important;
+  border: 1px solid var(--fh-border) !important;
+  background-color: var(--fh-surface) !important;
+  color: var(--fh-text) !important;
+  font-size: 0.8125rem !important;
+  font-weight: 600 !important;
+  text-transform: uppercase;
+}
+
+.fh-scan-cam-inline {
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px !important;
+  height: 24px !important;
+  min-height: 24px !important;
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  color: var(--fh-muted) !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.fh-scan-cam-inline:hover {
+  color: var(--fh-accent-text) !important;
+}
+
+#daily-auto-filter-form > .grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)) !important;
+  gap: 12px !important;
+  align-items: end !important;
+}
+
+#daily-auto-filter-form > .grid > div > label,
+#daily-auto-filter-form > .grid > div > div:first-child:has(label) {
+  min-height: 20px;
+  margin-bottom: 6px !important;
+}
+
+#daily-auto-filter-form input[type="date"],
+#daily-auto-filter-form input[type="text"],
+#daily-auto-filter-form select {
+  height: 38px !important;
+  min-height: 38px !important;
+  border-radius: 8px !important;
+  font-size: 0.8125rem !important;
+}
+
+#daily-auto-filter-form > .grid > div > button[type="button"],
+#daily-auto-filter-form > .grid > div > div > button,
+#daily-auto-filter-form > .grid > div > div > a {
+  height: 38px !important;
+  min-height: 38px !important;
+  border-radius: 8px !important;
+  white-space: nowrap !important;
+}
+
+#daily-auto-filter-form select[name="shift"] {
+  min-width: 115px;
+  flex: 1 1 auto;
 }

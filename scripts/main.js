@@ -604,11 +604,15 @@
       const parts = n.nodeValue.split(GLOBAL_EMOJI_RE);
       if (parts.length <= 1) return;
 
+      const btnParent = parent.closest("button, a");
+      const btnHasSvg = Boolean(btnParent && btnParent.querySelector("svg"));
+
       const frag = document.createDocumentFragment();
       parts.forEach((part) => {
         if (!part) return;
         GLOBAL_EMOJI_RE.lastIndex = 0;
         if (GLOBAL_EMOJI_RE.test(part)) {
+          if (btnHasSvg) return;
           const iconKey = EMOJI_ICON_MAP[part] || EMOJI_ICON_MAP[part.replace(/\uFE0F/g, "")];
           if (iconKey) {
             const span = document.createElement("span");
@@ -618,7 +622,8 @@
             frag.appendChild(span);
           }
         } else {
-          frag.appendChild(document.createTextNode(part.replace(/^\s+/, (m) => (frag.childNodes.length ? " " : m))));
+          const cleanPart = btnHasSvg ? part.replace(/^\s+/, "") : part.replace(/^\s+/, (m) => (frag.childNodes.length ? " " : m));
+          frag.appendChild(document.createTextNode(cleanPart));
         }
       });
 
@@ -1343,10 +1348,11 @@
       headerActions.className = "fh-tmpl-header-actions";
 
       searchForm = banner.querySelector('form:has(input[name="search"]), form:has(input[type="search"]), form:has(input[placeholder*="Search" i]), form:has(input[placeholder*="Cari" i])');
+      const scanForm = banner.querySelector("#accuracyScanForm, form[action*='scan-job']");
 
-      // Collect action buttons & links from banner (excluding those inside searchForm)
+      // Collect action buttons & links from banner (excluding those inside searchForm or scanForm)
       banner.querySelectorAll("button, a").forEach((el) => {
-        if (searchForm && searchForm.contains(el)) return;
+        if ((searchForm && searchForm.contains(el)) || (scanForm && scanForm.contains(el))) return;
         const isPrimary =
           el.className.includes("bg-teal-600") ||
           el.className.includes("bg-indigo-600") ||
@@ -1358,6 +1364,21 @@
 
       header.append(headerLeft, headerActions);
       banner.replaceWith(header);
+
+      if (scanForm) {
+        scanForm.className = "fh-scan-form";
+        const scanInput = scanForm.querySelector('input[type="text"], input[name="job_num"]');
+        if (scanInput) {
+          scanInput.placeholder = scanInput.placeholder.replace(/[\u{1F300}-\u{1FAFF}]/gu, "").trim() || "SCAN BARCODE / JOB NO...";
+          scanInput.className = "fh-scan-input";
+        }
+        const camBtnInInput = scanForm.querySelector(".relative button");
+        if (camBtnInInput) camBtnInInput.className = "fh-scan-cam-inline";
+        scanForm.querySelectorAll(":scope > button").forEach((b) => {
+          b.className = b.type === "submit" ? "fh-tmpl-btn-primary" : "fh-tmpl-btn-secondary";
+        });
+        toolbar.appendChild(scanForm);
+      }
     }
 
     // 2. Setup Search Toolbar if searchForm was extracted
