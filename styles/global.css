@@ -142,11 +142,14 @@ html.fh-sidebar-expanded aside button {
 }
 
 html.fh-sidebar-expanded aside a span,
-html.fh-sidebar-expanded aside button span {
+html.fh-sidebar-expanded aside button span,
+html.fh-sidebar-expanded aside a > div,
+html.fh-sidebar-expanded aside button > div {
   overflow: hidden !important;
   text-overflow: ellipsis !important;
   white-space: nowrap !important;
   text-align: left !important;
+  justify-content: flex-start !important;
   flex: 1 1 auto !important;
   min-width: 0 !important;
 }
@@ -253,7 +256,8 @@ html.fh-sidebar-hidden #fh-sidebar-resizer {
 
 /* Hide built-in middle-right sidebar toggle button & top-left X close button */
 aside > button:not(#fh-sidebar-toggle),
-aside > div:first-child button:not(#fh-sidebar-toggle) {
+aside > div:first-child button:not(#fh-sidebar-toggle),
+aside > div:first-child > div button:not(#fh-sidebar-toggle) {
   display: none !important;
 }
 
