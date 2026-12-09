@@ -127,49 +127,66 @@ html.fh-sidebar-expanded aside > *:not(#fh-sidebar-resizer) {
 }
 
 /* Proper single-line, left-aligned sidebar menu items when expanded */
-html.fh-sidebar-expanded aside a,
-html.fh-sidebar-expanded aside button {
+html.fh-sidebar-expanded aside nav a,
+html.fh-sidebar-expanded aside nav button {
   display: flex !important;
   align-items: center !important;
   justify-content: flex-start !important;
   text-align: left !important;
   gap: 10px !important;
   padding: 8px 12px !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
   min-height: 36px !important;
   width: 100% !important;
   white-space: nowrap !important;
   overflow: hidden !important;
 }
 
-html.fh-sidebar-expanded aside a *,
-html.fh-sidebar-expanded aside button * {
+html.fh-sidebar-expanded aside nav a *,
+html.fh-sidebar-expanded aside nav button * {
   text-align: left !important;
   justify-content: flex-start !important;
   margin-left: 0 !important;
   margin-right: 0 !important;
 }
 
-html.fh-sidebar-expanded aside a span,
-html.fh-sidebar-expanded aside button span,
-html.fh-sidebar-expanded aside a > div,
-html.fh-sidebar-expanded aside button > div {
+html.fh-sidebar-expanded aside nav a > div,
+html.fh-sidebar-expanded aside nav button > div,
+html.fh-sidebar-expanded aside nav a > span,
+html.fh-sidebar-expanded aside nav button > span {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
   overflow: hidden !important;
   text-overflow: ellipsis !important;
   white-space: nowrap !important;
-  text-align: left !important;
-  justify-content: flex-start !important;
   flex: 1 1 auto !important;
   min-width: 0 !important;
 }
 
-html.fh-sidebar-expanded aside a svg,
-html.fh-sidebar-expanded aside button svg {
+/* Monochrome Lucide icons in sidebar (remove hardcoded colors) */
+aside nav svg {
   flex-shrink: 0 !important;
+  color: inherit !important;
 }
 
-html.fh-sidebar-expanded aside a svg:last-child,
-html.fh-sidebar-expanded aside button svg:last-child {
+html.fh-sidebar-expanded aside nav a svg:last-child,
+html.fh-sidebar-expanded aside nav button svg:last-child {
   margin-left: auto !important;
+}
+
+/* Balanced 50/50 footer buttons (theme toggle & logout) */
+aside > div:last-child button {
+  flex: 1 1 0% !important;
+  width: auto !important;
+  justify-content: center !important;
+  align-items: center !important;
+  padding: 8px 12px !important;
+}
+
+aside > div:last-child button svg {
+  margin: 0 !important;
 }
 
 /* Collapsed (Icon-only) mode */
