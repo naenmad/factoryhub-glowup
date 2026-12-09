@@ -142,11 +142,6 @@ html.fh-sidebar-expanded aside nav button {
   overflow: hidden !important;
 }
 
-/* Submenu links indented uniformly */
-html.fh-sidebar-expanded aside nav a {
-  padding-left: 20px !important;
-}
-
 /* Dropdown root buttons: label on left, chevron pinned to far right */
 html.fh-sidebar-expanded aside nav button {
   justify-content: space-between !important;
