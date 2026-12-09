@@ -680,6 +680,8 @@
     initQualityPages();
   } else if (/^\/quality\/checksheet-master\/(\d+\/(edit|revise)|create)$/.test(path)) {
     initChecksheetEditPage();
+  } else if (/^\/quality\/checksheet-master\/\d+$/.test(path)) {
+    initChecksheetShowPage();
   } else if (/^\/quality\/checksheet-master\/\d+\/print$/.test(path)) {
     initChecksheetPrintFix();
   } else if (path.startsWith("/quality/checksheet-accuracy")) {
@@ -1252,6 +1254,45 @@
     }
   }
 
+  function initChecksheetShowPage() {
+    document.documentElement.classList.add("fh-show-page");
+    const main = document.querySelector("main");
+    if (!main) return;
+
+    const topCard = main.querySelector(".panel-card");
+    if (!topCard) return;
+
+    // Ensure action buttons row wraps cleanly without overflow
+    const headerRow = topCard.firstElementChild;
+    if (headerRow) {
+      headerRow.classList.add("fh-show-header");
+      const btnWrap = headerRow.querySelector("div");
+      if (btnWrap) btnWrap.classList.add("fh-show-actions");
+    }
+
+    // Polish Reference Images cards while preserving Alpine @click zoom binding
+    topCard.querySelectorAll(".grid .cursor-pointer").forEach((card) => {
+      const img = card.querySelector("img");
+      if (!img) return;
+      card.classList.add("fh-show-ref-card");
+      img.classList.remove("object-cover");
+      img.classList.add("fh-show-ref-img");
+
+      const hoverSpan = card.querySelector("span");
+      if (hoverSpan) {
+        hoverSpan.classList.remove("text-blue-600");
+        hoverSpan.classList.add("fh-show-ref-pill");
+      }
+
+      if (!card.querySelector(".fh-show-zoom-badge")) {
+        const badge = document.createElement("span");
+        badge.className = "fh-show-zoom-badge";
+        badge.innerHTML = `${makeLucideSvg("search", 13)}<span>Zoom</span>`;
+        card.appendChild(badge);
+      }
+    });
+  }
+
   function initQualityPages() {
     const main = document.querySelector("main");
     if (!main) return;
@@ -1264,10 +1305,15 @@
       document.documentElement.classList.add("fh-tmpl-page");
     }
 
-    // 1. Normalize Header Banner (gradient banner or panel-card header)
-    const banner = Array.from(root.children).find((el) =>
-      el.className && (el.className.includes("bg-gradient-") || (el.className.includes("panel-card") && el.querySelector("h1, h2")))
-    );
+    // 1. Normalize Header Banner (gradient banner or header-only panel-card; never replace detail/form cards)
+    const banner = Array.from(root.children).find((el) => {
+      if (!el.className) return false;
+      if (el.className.includes("bg-gradient-")) return true;
+      if (el.className.includes("panel-card") && el.querySelector("h1, h2")) {
+        return !el.querySelector("label, table, .grid, select, textarea");
+      }
+      return false;
+    });
 
     const header = document.createElement("header");
     header.className = "fh-tmpl-header";

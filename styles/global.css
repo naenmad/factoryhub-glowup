@@ -2083,3 +2083,66 @@ html:not(.dark).fh-revise-page tr.revise-row[class*="bg-amber-"] {
   color: var(--fh-muted);
   font-size: 0.8125rem;
 }
+
+/* =========================================================
+   CHECKSHEET MASTER SHOW / DETAIL PAGE (/quality/checksheet-master/{id})
+   ========================================================= */
+.fh-show-header {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+}
+
+.fh-show-actions {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.fh-show-ref-card {
+  position: relative !important;
+  background-color: #ffffff !important;
+  border: 1px solid var(--fh-border) !important;
+  border-radius: 12px !important;
+  padding: 8px !important;
+  overflow: hidden !important;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+.fh-show-ref-card:hover {
+  border-color: var(--fh-accent) !important;
+  box-shadow: 0 0 0 2px var(--fh-accent-soft) !important;
+}
+
+.fh-show-ref-img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  background-color: #ffffff !important;
+  border-radius: 6px !important;
+}
+
+.fh-show-ref-pill {
+  background-color: #7c3aed !important;
+  color: #ffffff !important;
+}
+
+.fh-show-zoom-badge {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 9999px;
+  background-color: rgba(24, 24, 27, 0.82);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  pointer-events: none;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
