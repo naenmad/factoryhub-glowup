@@ -17,7 +17,7 @@ Dokumen ini menjadi standar konsistensi UI/UX untuk seluruh perbaikan di **Facto
 - **App Background**: `#09090b`
 - **Sidebar Background**: `#0c0c0f` dengan `border-right: 1px solid rgba(255, 255, 255, 0.12)`
 - **Surface / Card**: `#18181b`
-- **Accent**: `#6366f1` (Indigo) / soft `rgba(99, 102, 241, 0.15)`
+- **Accent**: `#7c3aed` (Violet/Ungu, hover `#6d28d9`) / `#8b5cf6` / soft `rgba(139, 92, 246, 0.14)`
 - **Text**: Primary `#e4e4e7`, Muted `#a1a1aa`
 
 ## 3. Sidebar Layout & Behavior
@@ -38,6 +38,6 @@ Dokumen ini menjadi standar konsistensi UI/UX untuk seluruh perbaikan di **Facto
 
 ## 5. Global Page Normalization (All Pages)
 - **Typography**: Seluruh halaman diseragamkan ke `Inter` dengan `tabular-nums` (`font-mono` / `font-serif` dekoratif dinetralkan, kecuali `<code>`/`<pre>`).
-- **Color & Gradients**: Maksimal 1 aksen utama (**Indigo** `#4f46e5` / `#6366f1`) + 3 warna status semantik (Green, Amber, Red). Seluruh `bg-gradient-*`, `backdrop-blur-*`, dan animasi loop (`animate-pulse`, `animate-ping`, `animate-bounce`) di `<main>` dinonaktifkan (`animate-spin` tetap untuk spinner loading).
-- **Buttons**: Radius `8px`, `min-height: 36px` (`44px` di mobile), primary button `#4f46e5` / `#ffffff` (`6.29:1` WCAG AA), dan `:focus-visible` `2px solid #818cf8`.
+- **Color & Gradients**: Maksimal 1 aksen utama (**Violet/Ungu** `#7c3aed` / `#8b5cf6`) + 3 warna status semantik (Green, Amber, Red). Seluruh `bg-gradient-*`, `backdrop-blur-*`, dan animasi loop (`animate-pulse`, `animate-ping`, `animate-bounce`) di `<main>` dinonaktifkan (`animate-spin` tetap untuk spinner loading).
+- **Buttons**: Radius `8px`, `min-height: 36px` (`44px` di mobile), primary button `#7c3aed` / `#ffffff` (`5.70:1` WCAG AA), dan `:focus-visible` `2px solid #818cf8`.
 - **Icons & Emoji**: Emoji dekoratif di `<main>` dibersihkan otomatis (termasuk via `MutationObserver` untuk konten dinamis) dan ikon SVG UI diseragamkan ke `stroke-width: 1.75` (`round` cap/join).

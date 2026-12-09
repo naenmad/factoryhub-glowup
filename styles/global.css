@@ -5,8 +5,10 @@
   --fh-surface: #121216;
   --fh-surface-2: #18181b;
   --fh-border: #27272a;
-  --fh-accent: #6366f1;
-  --fh-accent-soft: rgba(99, 102, 241, 0.14);
+  --fh-accent: #8b5cf6;
+  --fh-accent-strong: #7c3aed;
+  --fh-accent-hover: #6d28d9;
+  --fh-accent-soft: rgba(139, 92, 246, 0.14);
   --fh-text: #f4f4f5;
   --fh-muted: #a1a1aa;
 }
@@ -47,8 +49,21 @@ html.dark .dark\:bg-slate-700,
 html.dark .dark\:bg-gray-800\/50,
 html.dark .dark\:bg-slate-800\/50,
 html.dark .bg-slate-800\/50,
-html.dark .bg-gray-800\/50 {
+html.dark .bg-gray-800\/50,
+html.dark .panel-soft,
+.dark .panel-soft {
+  background: var(--fh-surface-2) !important;
   background-color: var(--fh-surface-2) !important;
+  border-color: var(--fh-border) !important;
+}
+
+html.dark .panel-card,
+.dark .panel-card {
+  background: var(--fh-surface) !important;
+  background-color: var(--fh-surface) !important;
+  border-color: var(--fh-border) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
 }
 
 html.dark .dark\:border-gray-700,
@@ -73,8 +88,8 @@ html.dark textarea {
 html.dark input:focus-visible,
 html.dark select:focus-visible,
 html.dark textarea:focus-visible {
-  border-color: #818cf8 !important;
-  outline: 2px solid #818cf8 !important;
+  border-color: #a78bfa !important;
+  outline: 2px solid #a78bfa !important;
   outline-offset: 2px !important;
 }
 
@@ -116,6 +131,11 @@ main {
   justify-content: flex-start !important;
   transition: padding-left 0.2s cubic-bezier(0.4, 0, 0.2, 1),
               margin-left 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+html.fh-sidebar-hidden main,
+html.fh-sidebar-hidden .fh-main-synced {
+  padding-left: 60px !important;
 }
 
 aside + * > *,
@@ -215,16 +235,20 @@ aside nav button > div:last-child svg {
 /* Active & Hover state for sidebar menu items */
 html.dark aside a.fh-nav-active,
 aside a.fh-nav-active {
-  background-color: rgba(99, 102, 241, 0.18) !important;
+  background-color: #7c3aed !important;
   color: #ffffff !important;
-  border-left: 3px solid #6366f1 !important;
+  border-left: none !important;
   font-weight: 600 !important;
 }
 
-html.dark aside a:hover,
+aside a.fh-nav-active svg {
+  color: #ffffff !important;
+}
+
+html.dark aside a:hover:not(.fh-nav-active),
 html.dark aside button:hover {
-  background-color: rgba(99, 102, 241, 0.12) !important;
-  color: #e0e7ff !important;
+  background-color: var(--fh-accent-soft) !important;
+  color: #ddd6fe !important;
 }
 
 /* Balanced 50/50 footer buttons (theme toggle & logout) */
@@ -326,7 +350,7 @@ html.fh-sidebar-hidden aside {
 
 #fh-sidebar-resizer:hover,
 html.fh-sidebar-resizing #fh-sidebar-resizer {
-  background-color: var(--fh-accent, #6366f1);
+  background-color: var(--fh-accent, #8b5cf6);
   opacity: 0.6;
 }
 
@@ -371,8 +395,8 @@ html.fh-sidebar-resizing #fh-sidebar-toggle {
 }
 
 #fh-sidebar-toggle:hover {
-  background: var(--fh-accent-soft, rgba(99, 102, 241, 0.18));
-  border-color: var(--fh-accent, #6366f1);
+  background: var(--fh-accent-soft, rgba(139, 92, 246, 0.18));
+  border-color: var(--fh-accent, #8b5cf6);
   color: #ffffff;
 }
 
@@ -385,7 +409,7 @@ html.fh-sidebar-resizing #fh-sidebar-toggle {
 aside a:focus-visible,
 aside button:focus-visible,
 html.fh-login-page button[type="submit"]:focus-visible {
-  outline: 2px solid #818cf8 !important;
+  outline: 2px solid #a78bfa !important;
   outline-offset: 2px !important;
 }
 
@@ -443,7 +467,7 @@ aside button {
 html.dark aside a:hover,
 html.dark aside button:hover {
   background-color: var(--fh-accent-soft) !important;
-  color: #c7d2fe !important;
+  color: #ddd6fe !important;
 }
 
 /* =========================================================
@@ -468,7 +492,7 @@ table tbody tr {
   transition: background-color 0.12s ease;
 }
 html.dark table tbody tr:hover {
-  background-color: rgba(99, 102, 241, 0.08) !important;
+  background-color: rgba(139, 92, 246, 0.08) !important;
 }
 
 /* Badge penanda extension aktif */
@@ -553,7 +577,7 @@ html.fh-login-page input {
 }
 
 html.fh-login-page button[type="submit"] {
-  background: #4f46e5 !important;
+  background: #7c3aed !important;
   color: #ffffff !important;
   border-radius: 10px !important;
   font-weight: 600 !important;
@@ -562,7 +586,7 @@ html.fh-login-page button[type="submit"] {
 }
 
 html.fh-login-page button[type="submit"]:hover {
-  background: #4338ca !important;
+  background: #6d28d9 !important;
 }
 
 #fh-toggle-password {
@@ -603,7 +627,7 @@ html:not(.dark) {
 
 html.fh-home-page main > div {
   background-color: var(--fh-bg) !important;
-  padding: 28px 32px 56px !important;
+  padding: 28px 32px 56px 60px !important;
 }
 
 .fh-home-wrap {
@@ -665,11 +689,11 @@ html:not(.dark) .fh-home-header-media::after {
 }
 
 .fh-home-welcome h1 span {
-  color: #818cf8;
+  color: #a78bfa;
 }
 
 html:not(.dark) .fh-home-welcome h1 span {
-  color: #4f46e5;
+  color: #7c3aed;
 }
 
 .fh-home-welcome p {
@@ -762,7 +786,7 @@ html:not(.dark) .fh-home-card-media::after {
 }
 
 .fh-home-card:focus-visible {
-  outline: 2px solid #818cf8 !important;
+  outline: 2px solid #a78bfa !important;
   outline-offset: 2px !important;
 }
 
@@ -787,12 +811,12 @@ html:not(.dark) .fh-home-card-media::after {
   height: 38px;
   border-radius: 8px;
   background-color: var(--fh-accent-soft);
-  color: #818cf8;
+  color: #a78bfa;
   flex-shrink: 0;
 }
 
 html:not(.dark) .fh-home-card-icon {
-  color: #4f46e5;
+  color: #7c3aed;
 }
 
 .fh-home-card-body {
@@ -920,7 +944,7 @@ html:not(.dark) main div[class*="bg-gradient-"] :is(p, [class*="-100"], [class*=
 }
 
 html:not(.dark) main div[class*="bg-gradient-"] :is([class*="text-teal-"], [class*="text-blue-3"], [class*="text-indigo-3"], [class*="text-purple-3"], [class*="text-emerald-3"]) {
-  color: #4f46e5 !important;
+  color: #7c3aed !important;
 }
 
 html:not(.dark) main div[class*="bg-gradient-"] :is(button, a)[class*="bg-amber-"],
@@ -980,7 +1004,11 @@ html.dark main [class*="bg-fuchsia-"],
 html.dark main [class*="bg-pink-"],
 html.dark main [class*="bg-teal-"],
 html.dark main [class*="bg-cyan-"],
-html.dark main [class*="bg-sky-"] {
+html.dark main [class*="bg-sky-"],
+html.dark main [class*="bg-blue-950"],
+html.dark main [class*="bg-indigo-950"],
+html.dark main [class*="bg-blue-900"],
+html.dark main [class*="bg-indigo-900"] {
   background-color: var(--fh-surface-2) !important;
   border-color: var(--fh-border) !important;
 }
@@ -991,11 +1019,20 @@ html.dark main [class*="text-fuchsia-"],
 html.dark main [class*="text-pink-"],
 html.dark main [class*="text-teal-"],
 html.dark main [class*="text-cyan-"],
-html.dark main [class*="text-sky-"] {
-  color: #a5b4fc !important;
+html.dark main [class*="text-sky-"],
+html.dark main [class*="text-indigo-"],
+html.dark main a[class*="text-blue-"] {
+  color: #a78bfa !important;
+}
+
+html:not(.dark) main a[class*="text-teal-"],
+html:not(.dark) main a[class*="text-blue-"],
+html:not(.dark) main a[class*="text-indigo-"] {
+  color: #7c3aed !important;
 }
 
 /* 6.4 Unified Primary Action Buttons & Controls (main + teleported modals) */
+:is(main, body > div.fixed) .btn-primary,
 :is(main, body > div.fixed) button[class*="bg-blue-"]:not([class*="bg-blue-50"]),
 :is(main, body > div.fixed) button[class*="bg-indigo-"],
 :is(main, body > div.fixed) button[class*="bg-purple-"],
@@ -1004,11 +1041,15 @@ html.dark main [class*="text-sky-"] {
 :is(main, body > div.fixed) a[class*="bg-indigo-"],
 :is(main, body > div.fixed) a[class*="bg-purple-"],
 :is(main, body > div.fixed) a[class*="bg-teal-"] {
-  background-color: #4f46e5 !important;
-  border-color: #4f46e5 !important;
+  background-image: none !important;
+  background: #7c3aed !important;
+  background-color: #7c3aed !important;
+  border-color: #7c3aed !important;
   color: #ffffff !important;
+  box-shadow: none !important;
 }
 
+:is(main, body > div.fixed) .btn-primary:hover,
 :is(main, body > div.fixed) button[class*="bg-blue-"]:not([class*="bg-blue-50"]):hover,
 :is(main, body > div.fixed) button[class*="bg-indigo-"]:hover,
 :is(main, body > div.fixed) button[class*="bg-purple-"]:hover,
@@ -1017,8 +1058,25 @@ html.dark main [class*="text-sky-"] {
 :is(main, body > div.fixed) a[class*="bg-indigo-"]:hover,
 :is(main, body > div.fixed) a[class*="bg-purple-"]:hover,
 :is(main, body > div.fixed) a[class*="bg-teal-"]:hover {
-  background-color: #4338ca !important;
-  border-color: #4338ca !important;
+  background-image: none !important;
+  background: #6d28d9 !important;
+  background-color: #6d28d9 !important;
+  border-color: #6d28d9 !important;
+}
+
+:is(main, body > div.fixed) .btn-secondary {
+  background-image: none !important;
+  background: var(--fh-surface-2) !important;
+  background-color: var(--fh-surface-2) !important;
+  border: 1px solid var(--fh-border) !important;
+  color: var(--fh-text) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+
+:is(main, body > div.fixed) .btn-secondary:hover {
+  border-color: var(--fh-accent) !important;
+  background-color: var(--fh-accent-soft) !important;
 }
 
 /* Fix glaring pale cream/blue guide buttons & dropzones in dark mode */
@@ -1052,7 +1110,7 @@ main a[class*="px-"][class*="py-"] {
 :is(main, body > div.fixed) input:focus-visible,
 :is(main, body > div.fixed) select:focus-visible,
 :is(main, body > div.fixed) textarea:focus-visible {
-  outline: 2px solid #818cf8 !important;
+  outline: 2px solid #a78bfa !important;
   outline-offset: 2px !important;
 }
 
@@ -1066,7 +1124,7 @@ main a[class*="px-"][class*="py-"] {
 /* 6.5 Tables, Cards, Forms & Pagination UX */
 html:not(.fh-home-page):not(.fh-login-page) main > div {
   background-color: var(--fh-bg) !important;
-  padding: 24px 28px 48px !important;
+  padding: 24px 28px 48px 60px !important;
 }
 
 html:not(.fh-home-page):not(.fh-login-page) main > div > div {
@@ -1236,13 +1294,13 @@ main button[title*="Manual Book" i]:hover {
 
 .fh-manual-modal > div > div:first-child > div:first-child > div:first-child {
   background-color: var(--fh-accent-soft) !important;
-  border: 1px solid rgba(99, 102, 241, 0.3) !important;
-  color: #818cf8 !important;
+  border: 1px solid rgba(139, 92, 246, 0.3) !important;
+  color: #a78bfa !important;
   border-radius: 10px !important;
 }
 
 html:not(.dark) .fh-manual-modal > div > div:first-child > div:first-child > div:first-child {
-  color: #4f46e5 !important;
+  color: #7c3aed !important;
 }
 
 /* Language switcher inside Manual Book */
@@ -1268,20 +1326,20 @@ html:not(.dark) .fh-manual-modal > div > div:first-child > div:first-child > div
 }
 
 .fh-manual-modal [aria-label="Language Switcher"] button.bg-indigo-600 {
-  background-color: #4f46e5 !important;
+  background-color: #7c3aed !important;
   color: #ffffff !important;
 }
 
 /* Print / PDF link & Close button */
 .fh-manual-modal a[href*="/manual"] {
-  background-color: #4f46e5 !important;
+  background-color: #7c3aed !important;
   color: #ffffff !important;
   border-radius: 8px !important;
   box-shadow: none !important;
 }
 
 .fh-manual-modal a[href*="/manual"]:hover {
-  background-color: #4338ca !important;
+  background-color: #6d28d9 !important;
 }
 
 .fh-manual-modal > div > div:first-child button[title*="Tutup" i],
@@ -1297,7 +1355,7 @@ html:not(.dark) .fh-manual-modal > div > div:first-child > div:first-child > div
 
 .fh-manual-modal button:focus-visible,
 .fh-manual-modal a:focus-visible {
-  outline: 2px solid #818cf8 !important;
+  outline: 2px solid #a78bfa !important;
   outline-offset: 2px !important;
 }
 
@@ -1372,8 +1430,8 @@ html:not(.dark) .fh-manual-modal > div > div:first-child > div:first-child > div
   padding: 8px 16px !important;
   min-height: 38px !important;
   border-radius: 8px !important;
-  background-color: #4f46e5 !important;
-  border: 1px solid #4f46e5 !important;
+  background-color: #7c3aed !important;
+  border: 1px solid #7c3aed !important;
   color: #ffffff !important;
   font-size: 0.8125rem !important;
   font-weight: 600 !important;
@@ -1381,7 +1439,7 @@ html:not(.dark) .fh-manual-modal > div > div:first-child > div:first-child > div
 }
 
 .fh-tmpl-btn-primary:hover {
-  background-color: #4338ca !important;
+  background-color: #6d28d9 !important;
 }
 
 /* Dedicated Search & Status Toolbar */
@@ -1484,8 +1542,8 @@ html:not(.dark) .fh-tmpl-search-input {
 }
 
 .fh-tmpl-tab--active {
-  background-color: #4f46e5 !important;
-  border-color: #4f46e5 !important;
+  background-color: #7c3aed !important;
+  border-color: #7c3aed !important;
   color: #ffffff !important;
 }
 
@@ -1514,12 +1572,12 @@ html.fh-tmpl-page table tbody td:nth-child(2) span {
 
 html.fh-tmpl-page table tbody td:nth-child(4) span {
   background-color: var(--fh-accent-soft) !important;
-  color: #818cf8 !important;
+  color: #a78bfa !important;
   border-radius: 6px !important;
 }
 
 html:not(.dark).fh-tmpl-page table tbody td:nth-child(4) span {
-  color: #4f46e5 !important;
+  color: #7c3aed !important;
 }
 
 .fh-tmpl-table-card {
@@ -1532,6 +1590,57 @@ html:not(.dark).fh-tmpl-page table tbody td:nth-child(4) span {
 .fh-tmpl-table-card .overflow-x-auto {
   border: none !important;
   border-radius: 0 !important;
+}
+
+/* My Quality Tasks / Ticket Cards & Dynamic Tabs */
+main .panel-card > div:first-child button[class*="border-b-2"] {
+  border-bottom-width: 0 !important;
+  margin: 8px 6px !important;
+  padding: 8px 14px !important;
+  border-radius: 8px !important;
+  border: 1px solid var(--fh-border) !important;
+  background-color: var(--fh-surface-2) !important;
+  color: var(--fh-text) !important;
+}
+
+main .panel-card > div:first-child button[class*="border-teal-500"] {
+  background-color: #7c3aed !important;
+  border-color: #7c3aed !important;
+  color: #ffffff !important;
+}
+
+main .panel-card > div:first-child button[class*="border-teal-500"] > span:first-child {
+  display: none !important;
+}
+
+main .ticket-item-card {
+  border-left-width: 1px !important;
+  border-color: var(--fh-border) !important;
+  background-color: var(--fh-surface) !important;
+  border-radius: 12px !important;
+}
+
+main .ticket-item-card:hover {
+  border-color: var(--fh-accent) !important;
+}
+
+html.dark main .ticket-item-card [class*="bg-blue-"],
+html.dark main .ticket-item-card [class*="bg-indigo-"] {
+  background-color: var(--fh-surface-2) !important;
+  border-color: var(--fh-border) !important;
+  color: var(--fh-muted) !important;
+}
+
+main .ticket-item-card a[href*="/respond"],
+main .ticket-item-card a[class*="bg-blue-"],
+main .ticket-item-card a[class*="bg-indigo-"] {
+  background-color: #7c3aed !important;
+  border-color: #7c3aed !important;
+  color: #ffffff !important;
+}
+
+main .ticket-item-card a[href*="/respond"]:hover {
+  background-color: #6d28d9 !important;
 }
 
 .fh-tmpl-pagination {
@@ -1556,7 +1665,7 @@ html:not(.dark).fh-tmpl-page table tbody td:nth-child(4) span {
 }
 
 .fh-tmpl-pag-status {
-  color: #818cf8;
+  color: #a78bfa;
   font-weight: 500;
 }
 
@@ -1600,8 +1709,8 @@ html:not(.dark).fh-tmpl-page table tbody td:nth-child(4) span {
 }
 
 .fh-tmpl-pag-btn--active {
-  background-color: #4f46e5 !important;
-  border-color: #4f46e5 !important;
+  background-color: #7c3aed !important;
+  border-color: #7c3aed !important;
   color: #ffffff !important;
 }
 

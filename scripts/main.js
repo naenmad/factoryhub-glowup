@@ -256,14 +256,31 @@
   // Highlight active page in sidebar & enforce left-alignment on all nav items
   function syncActiveNavAndAlignment() {
     const currentPath = window.location.pathname;
+    let bestMatch = null;
+    let bestLen = -1;
+
     document.querySelectorAll("aside a").forEach((a) => {
+      a.classList.remove("fh-nav-active");
       const href = a.getAttribute("href");
-      if (href && href !== "/" && (currentPath === href || currentPath.startsWith(href + "/"))) {
-        a.classList.add("fh-nav-active");
-      } else if (href === "/" && currentPath === "/") {
-        a.classList.add("fh-nav-active");
-      } else {
-        a.classList.remove("fh-nav-active");
+      let linkPath = "";
+      if (href) {
+        try {
+          linkPath = new URL(href, window.location.origin).pathname;
+        } catch (_) {
+          linkPath = href;
+        }
+      }
+
+      if (linkPath === "/" && currentPath === "/") {
+        if (1 > bestLen) {
+          bestLen = 1;
+          bestMatch = a;
+        }
+      } else if (linkPath && linkPath !== "/" && (currentPath === linkPath || currentPath.startsWith(linkPath + "/"))) {
+        if (linkPath.length > bestLen) {
+          bestLen = linkPath.length;
+          bestMatch = a;
+        }
       }
 
       // Force left-alignment on all submenu items
@@ -272,6 +289,10 @@
         a.style.setProperty("margin-left", "0", "important");
       }
     });
+
+    if (bestMatch) {
+      bestMatch.classList.add("fh-nav-active");
+    }
   }
 
   syncActiveNavAndAlignment();
