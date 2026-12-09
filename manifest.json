@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "FactoryHub GlowUp",
+  "version": "0.1.0",
+  "description": "Merombak tampilan & UX FactoryHub (PT Summit Adyawinsa Indonesia) jadi lebih modern, rapi, dan nyaman di mata.",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://factoryhub.summitadyawinsa.co.id/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://factoryhub.summitadyawinsa.co.id/*"],
+      "css": ["styles/global.css"],
+      "js": ["scripts/main.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,320 @@
+/* FactoryHub GlowUp — Global UI/UX & Dark Mode Overhaul */
+
+:root {
+  --fh-bg: #09090b;
+  --fh-surface: #121216;
+  --fh-surface-2: #18181b;
+  --fh-border: #27272a;
+  --fh-accent: #6366f1;
+  --fh-accent-soft: rgba(99, 102, 241, 0.14);
+  --fh-text: #f4f4f5;
+  --fh-muted: #a1a1aa;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* =========================================================
+   1. MODERN DARK MODE PALETTE (Obsidian/Zinc, bukan Gray-900)
+   ========================================================= */
+html.dark body,
+html.dark .dark\:bg-gray-900 {
+  background-color: var(--fh-bg) !important;
+  color: var(--fh-text) !important;
+}
+
+html.dark .dark\:bg-gray-800 {
+  background-color: var(--fh-surface) !important;
+}
+
+html.dark .dark\:bg-gray-700,
+html.dark .dark\:bg-gray-800\/50 {
+  background-color: var(--fh-surface-2) !important;
+}
+
+html.dark .dark\:border-gray-700,
+html.dark .dark\:border-gray-600,
+html.dark .dark\:divide-gray-700 > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--fh-border) !important;
+}
+
+html.dark input,
+html.dark select,
+html.dark textarea {
+  background-color: var(--fh-surface-2) !important;
+  border-color: var(--fh-border) !important;
+  color: var(--fh-text) !important;
+  border-radius: 8px !important;
+}
+
+html.dark input:focus,
+html.dark select:focus,
+html.dark textarea:focus {
+  border-color: var(--fh-accent) !important;
+  box-shadow: 0 0 0 2px var(--fh-accent-soft) !important;
+  outline: none !important;
+}
+
+/* =========================================================
+   2. SLEEK SIDEBAR OVERHAUL (RESIZABLE + 3-STATE TOGGLE)
+   ========================================================= */
+:root {
+  --fh-sidebar-width: 256px;
+  --fh-current-sidebar-width: 256px;
+}
+
+html.fh-sidebar-collapsed {
+  --fh-current-sidebar-width: 68px;
+}
+
+html.fh-sidebar-hidden {
+  --fh-current-sidebar-width: 0px;
+}
+
+aside {
+  transition: width 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+              min-width 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+              max-width 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.2s ease !important;
+}
+
+/* Sync main content wrapper when aside is fixed & remove awkward centered gap */
+.fh-main-synced,
+aside + *,
+main {
+  flex: 1 1 0% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  transition: padding-left 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+              margin-left 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+aside + * > .mx-auto,
+main > .mx-auto,
+main [class*="max-w-"] {
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+html.fh-sidebar-resizing aside,
+html.fh-sidebar-resizing .fh-main-synced {
+  transition: none !important;
+  user-select: none !important;
+}
+
+/* Expanded mode */
+html.fh-sidebar-expanded aside {
+  width: var(--fh-sidebar-width) !important;
+  min-width: var(--fh-sidebar-width) !important;
+  max-width: var(--fh-sidebar-width) !important;
+}
+
+html.fh-sidebar-expanded aside > *:not(#fh-sidebar-resizer) {
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+/* Collapsed (Icon-only) mode */
+html.fh-sidebar-collapsed aside {
+  width: 68px !important;
+  min-width: 68px !important;
+  max-width: 68px !important;
+  overflow-x: hidden !important;
+}
+
+html.fh-sidebar-collapsed aside > *:not(#fh-sidebar-resizer) {
+  width: 100% !important;
+  min-width: 0 !important;
+  padding-left: 8px !important;
+  padding-right: 8px !important;
+}
+
+html.fh-sidebar-collapsed aside nav {
+  padding: 6px 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 4px !important;
+}
+
+html.fh-sidebar-collapsed aside a,
+html.fh-sidebar-collapsed aside button {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  gap: 0 !important;
+  width: 42px !important;
+  height: 42px !important;
+  min-width: 42px !important;
+  max-width: 42px !important;
+  margin: 0 auto !important;
+  border-radius: 10px !important;
+}
+
+html.fh-sidebar-collapsed aside a svg,
+html.fh-sidebar-collapsed aside button svg {
+  width: 20px !important;
+  height: 20px !important;
+  flex-shrink: 0 !important;
+  margin: 0 !important;
+}
+
+html.fh-sidebar-collapsed aside h1,
+html.fh-sidebar-collapsed aside h2,
+html.fh-sidebar-collapsed aside h3,
+html.fh-sidebar-collapsed aside p,
+html.fh-sidebar-collapsed aside span:not(:has(svg)),
+html.fh-sidebar-collapsed aside .chevron,
+html.fh-sidebar-collapsed aside [class*="badge"] {
+  display: none !important;
+}
+
+/* Hidden mode (No sidebar) */
+html.fh-sidebar-hidden aside {
+  width: 0 !important;
+  min-width: 0 !important;
+  max-width: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Drag-to-resize handle */
+#fh-sidebar-resizer {
+  position: absolute;
+  top: 0;
+  right: -2px;
+  width: 4px;
+  height: 100%;
+  cursor: col-resize;
+  z-index: 60;
+  background: transparent;
+  transition: background-color 0.15s ease;
+}
+
+#fh-sidebar-resizer:hover,
+html.fh-sidebar-resizing #fh-sidebar-resizer {
+  background-color: var(--fh-accent, #6366f1);
+  opacity: 0.6;
+}
+
+html.fh-sidebar-collapsed #fh-sidebar-resizer,
+html.fh-sidebar-hidden #fh-sidebar-resizer {
+  display: none !important;
+}
+
+/* Hide built-in middle-right sidebar toggle button */
+aside > button:not(#fh-sidebar-toggle) {
+  display: none !important;
+}
+
+/* Sidebar Toggle Button (Outside right edge of sidebar) */
+#fh-sidebar-toggle {
+  position: fixed;
+  top: 12px;
+  left: calc(var(--fh-current-sidebar-width) + 12px);
+  z-index: 9998;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  border: 1px solid var(--fh-border, rgba(255, 255, 255, 0.12));
+  background: var(--fh-surface-2, #18181b);
+  color: var(--fh-text, #e4e4e7);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  transition: left 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+              background-color 0.15s ease,
+              border-color 0.15s ease,
+              transform 0.1s ease;
+}
+
+html.fh-sidebar-resizing #fh-sidebar-toggle {
+  transition: none !important;
+}
+
+#fh-sidebar-toggle:hover {
+  background: var(--fh-accent-soft, rgba(99, 102, 241, 0.18));
+  border-color: var(--fh-accent, #6366f1);
+  color: #ffffff;
+}
+
+#fh-sidebar-toggle:active {
+  transform: scale(0.94);
+}
+
+html.dark aside {
+  background-color: #0c0c0f !important;
+  border-right: 1px solid var(--fh-border) !important;
+}
+
+aside nav {
+  padding: 6px 8px !important;
+}
+
+aside a,
+aside button {
+  border-radius: 8px !important;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease !important;
+}
+
+html.dark aside a:hover,
+html.dark aside button:hover {
+  background-color: var(--fh-accent-soft) !important;
+  color: #c7d2fe !important;
+}
+
+/* =========================================================
+   3. TABLES, CARDS & SCROLLBAR
+   ========================================================= */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(161, 161, 170, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(161, 161, 170, 0.45);
+}
+
+table tbody tr {
+  transition: background-color 0.12s ease;
+}
+html.dark table tbody tr:hover {
+  background-color: rgba(99, 102, 241, 0.08) !important;
+}
+
+/* Badge penanda extension aktif */
+#fh-glowup-badge {
+  position: fixed;
+  bottom: 14px;
+  right: 14px;
+  z-index: 9999;
+  background: var(--fh-surface-2);
+  color: var(--fh-text);
+  border: 1px solid var(--fh-border);
+  padding: 6px 12px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+  opacity: 0.85;
+}
