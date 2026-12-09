@@ -3,12 +3,11 @@
   console.log("[FactoryHub GlowUp] Active on:", path);
 
   // =========================================================
-  // SIDEBAR: 3-State Toggle (expanded -> collapsed -> hidden) + Drag Resize
+  // SIDEBAR: 2-State Toggle (expanded <-> hidden) + Drag Resize
   // =========================================================
-  const STATES = ["expanded", "collapsed", "hidden"];
+  const STATES = ["expanded", "hidden"];
   const STATE_LABELS = {
-    expanded: "Sidebar: Normal (Klik untuk mode Ikon)",
-    collapsed: "Sidebar: Ikon (Klik untuk sembunyikan)",
+    expanded: "Sidebar: Terbuka (Klik untuk sembunyikan)",
     hidden: "Sidebar: Tersembunyi (Klik untuk tampilkan)",
   };
 

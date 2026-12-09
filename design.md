@@ -19,10 +19,9 @@ Dokumen ini menjadi standar konsistensi UI/UX untuk seluruh perbaikan di **Facto
 - **Text**: Primary `#e4e4e7`, Muted `#a1a1aa`
 
 ## 3. Sidebar Layout & Behavior
-- **3-State Toggle** (`#fh-sidebar-toggle` di luar sisi kanan sidebar):
+- **2-State Toggle** (`#fh-sidebar-toggle` di luar sisi kanan sidebar):
   1. `expanded` (default `256px`, bisa di-resize `180px–450px`)
-  2. `collapsed` (`68px` icon-only, rata tengah)
-  3. `hidden` (`0px`, konten full-width)
+  2. `hidden` (`0px`, konten full-width)
 - **Menu Items**:
   - Wajib **1 baris** (`white-space: nowrap; text-overflow: ellipsis`)
   - **Rata kiri** (`justify-content: flex-start; text-align: left`)
