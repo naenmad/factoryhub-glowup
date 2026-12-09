@@ -177,11 +177,23 @@ html.fh-sidebar-expanded aside nav button span {
   margin: 0 !important;
 }
 
-/* Monochrome Lucide icons in sidebar */
+/* Monochrome Lucide icons in sidebar (uniform size & stroke) */
 aside nav svg {
   flex-shrink: 0 !important;
   color: inherit !important;
   margin: 0 !important;
+  stroke-width: 1.75 !important;
+}
+
+aside nav button > div:first-child svg,
+aside nav a svg {
+  width: 18px !important;
+  height: 18px !important;
+}
+
+aside nav button > div:last-child svg {
+  width: 16px !important;
+  height: 16px !important;
 }
 
 /* Active & Hover state for sidebar menu items */
