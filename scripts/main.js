@@ -173,6 +173,30 @@
 
   replaceSidebarEmojisWithIcons();
 
+  // Highlight active page in sidebar & enforce left-alignment on all nav items
+  function syncActiveNavAndAlignment() {
+    const currentPath = window.location.pathname;
+    document.querySelectorAll("aside a").forEach((a) => {
+      const href = a.getAttribute("href");
+      if (href && href !== "/" && (currentPath === href || currentPath.startsWith(href + "/"))) {
+        a.classList.add("fh-nav-active");
+      } else if (href === "/" && currentPath === "/") {
+        a.classList.add("fh-nav-active");
+      } else {
+        a.classList.remove("fh-nav-active");
+      }
+
+      // Force left-alignment on items that might have custom inline/utility classes
+      if (!a.closest("aside > div:last-child")) {
+        a.style.setProperty("justify-content", "flex-start", "important");
+        a.style.setProperty("text-align", "left", "important");
+        a.style.setProperty("margin-left", "0", "important");
+      }
+    });
+  }
+
+  syncActiveNavAndAlignment();
+
   // Router modular per halaman FactoryHub
   if (path.startsWith("/quality/checksheet-master")) {
     // TODO: Perbaikan UX Checksheet Master

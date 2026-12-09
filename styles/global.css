@@ -176,6 +176,21 @@ html.fh-sidebar-expanded aside nav button svg:last-child {
   margin-left: auto !important;
 }
 
+/* Active & Hover state for sidebar menu items */
+html.dark aside a.fh-nav-active,
+aside a.fh-nav-active {
+  background-color: rgba(99, 102, 241, 0.18) !important;
+  color: #ffffff !important;
+  border-left: 3px solid #6366f1 !important;
+  font-weight: 600 !important;
+}
+
+html.dark aside a:hover,
+html.dark aside button:hover {
+  background-color: rgba(99, 102, 241, 0.12) !important;
+  color: #e0e7ff !important;
+}
+
 /* Balanced 50/50 footer buttons (theme toggle & logout) */
 aside > div:last-child button {
   flex: 1 1 0% !important;
