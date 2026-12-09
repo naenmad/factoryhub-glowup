@@ -680,8 +680,147 @@
     initQualityPages();
   } else if (/^\/quality\/checksheet-master\/(\d+\/(edit|revise)|create)$/.test(path)) {
     initChecksheetEditPage();
+  } else if (/^\/quality\/checksheet-master\/\d+\/print$/.test(path)) {
+    initChecksheetPrintFix();
+  } else if (path.startsWith("/quality/checksheet-accuracy")) {
+    initQualityPages();
+    initAutoJudgementGuard();
   } else if (path.startsWith("/quality/")) {
     initQualityPages();
+  }
+
+  // =========================================================
+  // CHECKSHEET STANDARD FORMATTER & PARSER (STANDAR_BAKU)
+  // =========================================================
+  const STANDARD_METHODS = [
+    "Caliper", "Micrometer", "Height Gauge", "Roll Meter", "Steelrule",
+    "Ruler Gg", "Dial Indicator", "Pin chk.", "Pin chk. / Caliper",
+    "Insert Pin Datum", "Thread Gauge", "Bolt", "Torque Wrench",
+    "Tapper Gauge", "Tapper Gg", "Feeler Gauge", "Feeler Gg",
+    "Visual", "Millsheet", "Data Label", "Hammering", "Thickness Meter",
+  ];
+
+  function normalizeStandardText(raw) {
+    if (!raw) return raw;
+    let s = String(raw).trim();
+    if (!s || s === "-") return s;
+
+    s = s
+      .replace(/(\d),(\d)/g, "$1.$2")
+      .replace(/\u2D17/g, "µ")
+      .replace(/\b(\d+(?:\.\d+)?)\s*um\b/gi, "$1 µm")
+      .replace(/[ø⌀]/g, "Ø")
+      .replace(/Ø\s*/g, "Ø ")
+      .replace(/<=/g, "≤")
+      .replace(/>=/g, "≥")
+      .replace(/\bmax\.?\s*:?\s*/gi, "≤ ")
+      .replace(/\bmin\.?\s*:?\s*/gi, "≥ ")
+      .replace(/^\s*±\s*/, "0 ± ")
+      .replace(/^\s*\+\s*(\d+(?:\.\d+)?)\s*\/\s*-\s*(\d+(?:\.\d+)?)/, "0 + $1 / - $2")
+      .replace(/\s*±\s*/g, " ± ")
+      .replace(/^≤\s*/, "≤ ")
+      .replace(/^≥\s*/, "≥ ")
+      .replace(/\s{2,}/g, " ")
+      .trim();
+    return s;
+  }
+
+  function parseStandardRange(rawStd) {
+    if (!rawStd || String(rawStd).trim() === "-") return { mode: "manual" };
+    const s = String(rawStd).trim()
+      .replace(/(\d),(\d)/g, "$1.$2")
+      .replace(/[()[\]]/g, " ")
+      .replace(/ø|⌀/gi, "Ø")
+      .replace(/<=/g, "≤")
+      .replace(/>=/g, "≥")
+      .replace(/\bmax\.?\s*:?\s*/gi, "≤ ")
+      .replace(/\bmin\.?\s*:?\s*/gi, "≥ ")
+      .replace(/\s+/g, " ")
+      .trim();
+
+    if (/^(OK\s*\/\s*NG|SESUAI\s*SAMPLE|GO\s*\/\s*NO\s*GO)$/i.test(s)) {
+      return { mode: "qualitative" };
+    }
+
+    let m = s.match(/^[ØR□]?\s*(\d+(?:\.\d+)?)°?\s*([+-])\s*(\d+(?:\.\d+)?)°?\s*\/\s*([+-])\s*(\d+(?:\.\d+)?)°?/);
+    if (m) {
+      const n = +m[1];
+      const b1 = n + (m[2] === "-" ? -m[3] : +m[3]);
+      const b2 = n + (m[4] === "-" ? -m[5] : +m[5]);
+      return { mode: "range", min: Math.min(b1, b2), max: Math.max(b1, b2) };
+    }
+
+    m = s.match(/^[ØR□]?\s*(\d+(?:\.\d+)?)°?\s*±\s*(\d+(?:\.\d+)?)°?/);
+    if (m) {
+      return { mode: "range", min: +(+m[1] - +m[2]).toFixed(4), max: +(+m[1] + +m[2]).toFixed(4) };
+    }
+
+    m = s.match(/^(?:≤|BURRY\s*≤)\s*(\d+(?:\.\d+)?)/i);
+    if (m) return { mode: "max", min: 0, max: +m[1] };
+
+    m = s.match(/^≥\s*(\d+(?:\.\d+)?)/i) || s.match(/(\d+(?:\.\d+)?)\s*(?:µm|µ|mm|kN)\s*≥/i);
+    if (m) return { mode: "min", min: +m[1], max: Infinity };
+
+    m = s.match(/^(\d+(?:\.\d+)?)\s*[~–-]\s*(\d+(?:\.\d+)?)/);
+    if (m && +m[1] < +m[2]) return { mode: "range", min: +m[1], max: +m[2] };
+
+    return { mode: "manual" };
+  }
+
+  function initChecksheetPrintFix() {
+    const bodyText = document.body ? document.body.textContent : "";
+    const isSsw = bodyText.includes("SAI/RC/QA/02/01") || /\bSSW\b/.test(bodyText);
+    if (!isSsw) return;
+    document.querySelectorAll("h1, h2, h3, div, td, th").forEach((el) => {
+      if (el.children.length === 0 && el.textContent.trim() === "FINAL CHECK SHEET") {
+        el.textContent = "CHECK SHEET SPOT WELDING (IPQC SSW)";
+      }
+    });
+  }
+
+  function initAutoJudgementGuard() {
+    // Fix Problem #55: ensure table wrappers can scroll vertically
+    document.querySelectorAll("main .overflow-hidden").forEach((el) => {
+      if (el.querySelector("table") && el.scrollHeight > el.clientHeight + 20) {
+        el.style.overflowY = "auto";
+      }
+    });
+
+    // Fix Problem #54: live guard for Max / Min / Range standards on numeric inputs
+    document.querySelectorAll('main input[type="number"], main input[name*="actual" i]').forEach((inp) => {
+      const row = inp.closest("tr");
+      if (!row) return;
+      const cells = Array.from(row.querySelectorAll("td"));
+      const stdText = cells.map((c) => c.textContent.trim()).find((t) => /[≤≥±~]|max|min/i.test(t));
+      if (!stdText) return;
+      const parsed = parseStandardRange(stdText);
+      if (parsed.mode === "manual" || parsed.mode === "qualitative") return;
+
+      let badge = row.querySelector(".fh-judge-guard");
+      if (!badge) {
+        badge = document.createElement("span");
+        badge.className = "fh-judge-guard";
+        badge.setAttribute("aria-live", "polite");
+        inp.after(badge);
+      }
+
+      const checkVal = () => {
+        const raw = inp.value.trim().replace(",", ".");
+        if (!raw) {
+          badge.textContent = "";
+          badge.className = "fh-judge-guard";
+          return;
+        }
+        const num = parseFloat(raw);
+        if (isNaN(num)) return;
+        const ok = num >= parsed.min && num <= parsed.max;
+        badge.textContent = ok ? "OK" : "NG";
+        badge.className = `fh-judge-guard ${ok ? "fh-judge-guard--ok" : "fh-judge-guard--ng"}`;
+      };
+
+      inp.addEventListener("input", checkVal);
+      checkVal();
+    });
   }
 
   function initChecksheetEditPage() {
@@ -925,6 +1064,192 @@
     }
 
     normalizeMainContent(form);
+
+    // 4. Autocomplete 22 Standard Methods (<datalist>)
+    if (!document.getElementById("fh-method-list")) {
+      const dl = document.createElement("datalist");
+      dl.id = "fh-method-list";
+      dl.innerHTML = STANDARD_METHODS.map((m) => `<option value="${escapeHtml(m)}"></option>`).join("");
+      document.body.appendChild(dl);
+    }
+
+    function bindMethodDatalist(scope = form) {
+      scope.querySelectorAll('input[name*="[method]"], input[name*="[instrument_tools]"], input[data-field="method"], input[data-field="instrument_tools"]').forEach((inp) => {
+        inp.setAttribute("list", "fh-method-list");
+      });
+    }
+    bindMethodDatalist();
+
+    const tbodyTarget = form.querySelector("#inspection-tbody, #revise-tbody");
+    if (tbodyTarget) {
+      const rowObserver = new MutationObserver(() => bindMethodDatalist(tbodyTarget));
+      rowObserver.observe(tbodyTarget, { childList: true });
+    }
+
+    // 5. Toolbar Tools: "Rapikan Format Standard" + "Paste dari Excel"
+    const addRowBtn = form.querySelector('button[onclick*="addNewRow"], button[onclick*="addRevisedRow"]');
+    if (addRowBtn && addRowBtn.parentElement) {
+      const toolWrap = document.createElement("div");
+      toolWrap.className = "fh-edit-tools";
+
+      const formatBtn = document.createElement("button");
+      formatBtn.type = "button";
+      formatBtn.className = "fh-tmpl-btn-secondary";
+      formatBtn.innerHTML = `${makeLucideSvg("checkCircle", 15)}<span>Rapikan Standard</span>`;
+      formatBtn.addEventListener("click", () => {
+        let changed = 0;
+        form.querySelectorAll('input[name*="[standard]"], input[data-field="standard"]').forEach((inp) => {
+          const next = normalizeStandardText(inp.value);
+          if (next !== inp.value) {
+            inp.value = next;
+            inp.dispatchEvent(new Event("input", { bubbles: true }));
+            changed++;
+          }
+        });
+        formatBtn.querySelector("span").textContent = changed > 0 ? `Dirapikan (${changed})` : "Sudah Rapi";
+        setTimeout(() => {
+          formatBtn.querySelector("span").textContent = "Rapikan Standard";
+        }, 2200);
+      });
+      toolWrap.appendChild(formatBtn);
+
+      if (form.id === "main-form" && typeof window.addNewRow === "function") {
+        const pasteExcelBtn = document.createElement("button");
+        pasteExcelBtn.type = "button";
+        pasteExcelBtn.className = "fh-tmpl-btn-secondary";
+        pasteExcelBtn.innerHTML = `${makeLucideSvg("clipboardList", 15)}<span>Paste dari Excel</span>`;
+
+        pasteExcelBtn.addEventListener("click", () => {
+          let modal = document.getElementById("fh-excel-paste-modal");
+          if (modal) modal.remove();
+
+          modal = document.createElement("div");
+          modal.id = "fh-excel-paste-modal";
+          modal.className = "fh-excel-modal";
+          modal.setAttribute("role", "dialog");
+          modal.setAttribute("aria-modal", "true");
+          modal.innerHTML = `
+            <div class="fh-excel-modal-card">
+              <div class="fh-excel-modal-head">
+                <h3>Paste Inspection Points dari Excel</h3>
+                <button type="button" class="fh-excel-close" aria-label="Close modal">${makeLucideSvg("x", 16)}</button>
+              </div>
+              <p class="fh-excel-modal-sub">Salin kolom dari Excel (urutan: <strong>Inspection Item</strong> [Tab] <strong>Standard</strong> [Tab] <strong>Method</strong> [Tab] <strong>Master Data</strong>) lalu paste di bawah.</p>
+              <textarea class="fh-excel-textarea" rows="8" placeholder="Contoh:&#10;Thickness&#9;0.8 ± 0.05 mm&#9;Micrometer&#9;0.8&#10;No Rust&#9;OK / NG&#9;Visual&#9;"></textarea>
+              <div class="fh-excel-modal-foot">
+                <span class="fh-excel-count">0 baris terdeteksi</span>
+                <div class="fh-excel-modal-actions">
+                  <button type="button" class="fh-tmpl-btn-secondary fh-excel-cancel">Cancel</button>
+                  <button type="button" class="fh-tmpl-btn-primary fh-excel-apply">Tambahkan Baris</button>
+                </div>
+              </div>
+            </div>
+          `;
+
+          document.body.appendChild(modal);
+          const ta = modal.querySelector(".fh-excel-textarea");
+          const countEl = modal.querySelector(".fh-excel-count");
+
+          const parseLines = () =>
+            ta.value
+              .split(/\r?\n/)
+              .map((l) => l.trimEnd())
+              .filter((l) => l.trim().length > 0);
+
+          ta.addEventListener("input", () => {
+            countEl.textContent = `${parseLines().length} baris terdeteksi`;
+          });
+
+          const closeModal = () => modal.remove();
+          modal.querySelector(".fh-excel-close").addEventListener("click", closeModal);
+          modal.querySelector(".fh-excel-cancel").addEventListener("click", closeModal);
+          modal.addEventListener("click", (e) => {
+            if (e.target === modal) closeModal();
+          });
+          document.addEventListener("keydown", function escHandler(e) {
+            if (e.key === "Escape" && document.getElementById("fh-excel-paste-modal")) {
+              closeModal();
+              document.removeEventListener("keydown", escHandler);
+            }
+          });
+
+          modal.querySelector(".fh-excel-apply").addEventListener("click", () => {
+            const lines = parseLines();
+            const tbody = document.getElementById("inspection-tbody");
+            if (!tbody || lines.length === 0) return;
+
+            lines.forEach((line) => {
+              const cols = line.split("\t").map((c) => c.trim());
+              window.addNewRow();
+              const tr = tbody.lastElementChild;
+              if (!tr) return;
+              const noInp = tr.querySelector('input[name*="[item_no]"], input[data-field="item_no"]');
+              const itemInp = tr.querySelector('input[name*="[inspection_item]"], input[data-field="inspection_item"]');
+              const stdInp = tr.querySelector('input[name*="[standard]"], input[data-field="standard"]');
+              const methodInp = tr.querySelector('input[name*="[method]"], input[name*="[instrument_tools]"], input[data-field="method"], input[data-field="instrument_tools"]');
+              const masterInp = tr.querySelector('input[name*="[master_data]"], input[data-field="master_data"]');
+
+              if (noInp && !noInp.value) noInp.value = String(tbody.querySelectorAll("tr").length);
+              if (itemInp) itemInp.value = cols[0] || "";
+              if (stdInp) stdInp.value = normalizeStandardText(cols[1] || "");
+              if (methodInp) methodInp.value = cols[2] || "";
+              if (masterInp && cols[3] !== undefined) masterInp.value = cols[3];
+            });
+
+            bindMethodDatalist(tbody);
+            closeModal();
+          });
+
+          ta.focus();
+        });
+
+        toolWrap.appendChild(pasteExcelBtn);
+      }
+
+      addRowBtn.parentElement.insertBefore(toolWrap, addRowBtn);
+    }
+
+    // 6. Duplicate Template Name Warning on /create
+    if (path === "/quality/checksheet-master/create") {
+      const nameInput = form.querySelector('input[name="name"]');
+      if (nameInput && nameInput.parentElement) {
+        const warnEl = document.createElement("div");
+        warnEl.className = "fh-dup-warn";
+        warnEl.setAttribute("aria-live", "polite");
+        nameInput.parentElement.appendChild(warnEl);
+
+        let dupTimer = null;
+        nameInput.addEventListener("input", () => {
+          if (dupTimer) clearTimeout(dupTimer);
+          const q = nameInput.value.trim();
+          if (q.length < 3) {
+            warnEl.textContent = "";
+            return;
+          }
+          dupTimer = setTimeout(async () => {
+            try {
+              const resp = await fetch(`/quality/checksheet-master?search=${encodeURIComponent(q)}`, {
+                credentials: "same-origin",
+              });
+              if (!resp.ok) return;
+              const html = await resp.text();
+              const doc = new DOMParser().parseFromString(html, "text/html");
+              const matches = [];
+              doc.querySelectorAll("main table tbody tr").forEach((tr) => {
+                const td1 = tr.querySelector("td:nth-child(1)");
+                const td2 = tr.querySelector("td:nth-child(2)");
+                if (td1 && td1.textContent.trim().toLowerCase() === q.toLowerCase()) {
+                  matches.push(td2 ? td2.textContent.trim() : "Existing");
+                }
+              });
+              warnEl.textContent = matches.length
+                ? `Perhatian: "${q}" sudah terdaftar di kategori: ${matches.join(", ")}`
+                : "";
+            } catch (_) {}
+          }, 450);
+        });
+      }
+    }
   }
 
   function initQualityPages() {
