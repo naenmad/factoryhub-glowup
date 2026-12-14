@@ -191,6 +191,7 @@
     flag: `<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/>`,
     trash: `<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/>`,
     upload: `<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/>`,
+    arrowUp: `<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>`,
   };
 
   function makeLucideSvg(key, size = 18) {
@@ -679,6 +680,48 @@
     normalizeManualModals();
   });
   bodyObserver.observe(document.body, { childList: true });
+
+  function initScrollTopButton() {
+    if (path === "/login" || path.startsWith("/login")) return;
+    document.querySelectorAll('div[x-data="aiAssistant()"]').forEach((el) => el.remove());
+    if (document.getElementById("fh-scroll-top")) return;
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "fh-scroll-top";
+    btn.title = "Scroll to top";
+    btn.setAttribute("aria-label", "Scroll to top");
+    btn.innerHTML = makeLucideSvg("arrowUp", 18);
+    document.body.appendChild(btn);
+
+    const getScrollHost = () =>
+      document.querySelector("main > div.overflow-y-auto") ||
+      document.querySelector("main > div") ||
+      null;
+
+    const updateVisibility = () => {
+      const host = getScrollHost();
+      const top = Math.max(window.scrollY || 0, host ? host.scrollTop : 0);
+      btn.classList.toggle("fh-scroll-top--visible", top > 180);
+    };
+
+    window.addEventListener("scroll", updateVisibility, { passive: true });
+    const host = getScrollHost();
+    if (host) host.addEventListener("scroll", updateVisibility, { passive: true });
+    updateVisibility();
+
+    btn.addEventListener("click", () => {
+      const activeHost = getScrollHost();
+      if (activeHost && activeHost.scrollTop > 0) {
+        activeHost.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      if ((window.scrollY || 0) > 0) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+  }
+
+  initScrollTopButton();
 
   // Router modular per halaman FactoryHub
   if (path === "/quality/checksheet-master") {
